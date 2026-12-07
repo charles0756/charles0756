@@ -11,6 +11,7 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 | [ARTEX](https://github.com/charles0756/ARTEX) | AI 自主渗透测试系统（原开发者维护分支） | Go · Next.js | AGPL-3.0 |
 | [Gatyusha](https://github.com/charles0756/Gatyusha) | 面向复杂业务系统的安全推理验证系统 | TypeScript | AGPL-3.0 |
 | [pentagi](https://github.com/charles0756/pentagi) | 全自主 AI Agent 系统，可执行复杂渗透测试任务 | Go | MIT |
+| [sapper-v2](https://github.com/charles0756/sapper-v2) | 多智能体自主渗透测试军团（腾讯第三届智能攻防挑战赛线上初赛冠军：634 队第一，8 小时零人工干预，1B tokens 夺冠） | Python | MIT |
 | [Cairn](https://github.com/charles0756/Cairn) | 通用 AI 状态空间搜索引擎，首个验证场景为自主渗透测试 | Python | AGPL-3.0 |
 
 ## 行业参考
