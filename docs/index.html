@@ -23,7 +23,7 @@
     margin: 0; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
                  "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.55; -webkit-font-smoothing: antialiased;
+    line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   header { padding: 96px 0 56px; text-align: center; }
@@ -45,20 +45,20 @@
     font-size: 11px; font-weight: 600; color: #fff; background: var(--accent);
     padding: 3px 10px; border-radius: 100px;
   }
-  .badge.gray { background: var(--muted); }
-  .lead { color: var(--muted); font-size: 15px; margin: 6px 0 16px; }
-  ul.strengths { margin: 0 0 18px; padding-left: 20px; color: var(--text); font-size: 14.5px; }
+  .badge.outline { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+  .lead { color: var(--muted); font-size: 17px; margin: 6px 0 16px; }
+  ul.strengths { margin: 0 0 18px; padding-left: 20px; color: var(--text); font-size: 16px; }
   ul.strengths li { margin-bottom: 6px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tag { font-size: 12px; font-weight: 500; color: var(--muted); background: var(--tag-bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; }
+  .tag { font-size: 13.5px; font-weight: 500; color: var(--muted); background: var(--tag-bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; }
   .links { display: flex; gap: 18px; flex-wrap: wrap; }
-  .links a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 550; }
+  .links a { color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 550; display: inline-block; padding: 6px 0; }
   .links a:hover { text-decoration: underline; }
   table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   th, td { text-align: left; padding: 14px 18px; font-size: 14px; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
   tr:last-child td { border-bottom: none; }
-  .source { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+  .source { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
   .source a { color: var(--accent); text-decoration: none; }
   .eco {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -68,8 +68,18 @@
   .eco ol { margin: 10px 0 0; padding-left: 20px; }
   .eco li { margin-bottom: 8px; color: var(--muted); }
   .eco strong { color: var(--text); }
-  .note { border-top: 1px solid var(--border); margin-top: 64px; padding: 36px 0; color: var(--muted); font-size: 13px; text-align: center; }
-  footer { text-align: center; color: var(--muted); font-size: 12px; padding-bottom: 56px; }
+  .note { border-top: 1px solid var(--border); margin-top: 64px; padding: 36px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding-bottom: 56px; }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover { transform: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: #48484a; --border: rgba(0,0,0,0.25); }
+    @media (prefers-color-scheme: dark) { :root { --muted: #c7c7cc; --border: rgba(255,255,255,0.28); } }
+    .card, table, .eco { border-width: 2px; }
+  }
   @media (max-width: 600px) { header { padding: 64px 0 40px; } .stats { gap: 32px; } .project { padding: 24px; } }
 </style>
 </head>
@@ -121,7 +131,7 @@
   </article>
 
   <article class="project">
-    <div class="project-head"><h3>Full-Chain-Sentinel-System</h3><span class="badge gray">全链哨兵</span></div>
+    <div class="project-head"><h3>Full-Chain-Sentinel-System</h3><span class="badge outline">全链哨兵</span></div>
     <p class="lead">一体化网络安全 Agent，用于安全服务交付自动化辅助。</p>
     <ul class="strengths">
       <li><strong>覆盖面最广</strong>：Web 渗透 + Android/iOS App 安全测试 + 攻防批量打点</li>
@@ -136,7 +146,7 @@
   </article>
 
   <article class="project">
-    <div class="project-head"><h3>Gatyusha（喀秋莎）</h3><span class="badge gray">复杂业务推理验证</span></div>
+    <div class="project-head"><h3>Gatyusha（喀秋莎）</h3><span class="badge outline">复杂业务推理验证</span></div>
     <p class="lead">面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。</p>
     <ul class="strengths">
       <li><strong>有证据约束的自进化</strong>：有效方法与踩坑经验连同适用条件记录，复用前必须重新验证，错误经验可纠正或停用</li>
@@ -187,7 +197,7 @@
   </article>
 
   <article class="project">
-    <div class="project-head"><h3>pentagi</h3><span class="badge gray">PentAGI</span></div>
+    <div class="project-head"><h3>pentagi</h3><span class="badge outline">PentAGI</span></div>
     <p class="lead">全自主 AI Agent 渗透测试系统，可执行复杂渗透任务。</p>
     <ul class="strengths">
       <li><strong>模型无关</strong>：OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入</li>
@@ -202,7 +212,7 @@
   </article>
 
   <article class="project">
-    <div class="project-head"><h3>Cairn</h3><span class="badge gray">思想源头</span></div>
+    <div class="project-head"><h3>Cairn</h3><span class="badge outline">思想源头</span></div>
     <p class="lead">通用问题求解引擎，「不止 AI 渗透测试」，面向通用状态空间搜索。</p>
     <ul class="strengths">
       <li><strong>极简哲学</strong>：0 Skill、0 RAG、0 MCP，反对按角色拆分的多 Agent 架构，不预设渗透流程</li>
