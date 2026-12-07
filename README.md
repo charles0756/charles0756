@@ -14,6 +14,10 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 | [sapper-v2](https://github.com/charles0756/sapper-v2) | 多智能体自主渗透测试军团（腾讯第三届智能攻防挑战赛线上初赛冠军：634 队第一，8 小时零人工干预，1B tokens 夺冠） | Python | MIT |
 | [Cairn](https://github.com/charles0756/Cairn) | 通用 AI 状态空间搜索引擎，首个验证场景为自主渗透测试 | Python | AGPL-3.0 |
 
+## 项目简介
+
+**ARTEX** — 由 RuoJi6 持续维护的开源 AI 自主渗透测试系统，采用 Go 后端 + Next.js 前端 + PostgreSQL 架构，继承原版完整提交历史。系统基于双图设计，通过 Planner 拆分目标、多 Worker Agent 协作执行，内置资产图、探索图、流量录制、人工审批门、漏洞自动归并与复测能力。支持 Docker 一键部署、多平台预编译二进制、MCP 服务端对接，提供页面一键更新、备份迁移与权限审计，仅用于授权范围内的安全研究与技术验证。
+
 ## 行业参考
 
 根据 [offensive.agency](https://offensive.agency) 的全球监测数据（统计周期 2026-11-17 ~ 11-23），当前全球有超过 15 种 AI 渗透测试 Agent 在活动。本存档中几个项目的活跃 IP 排名：
