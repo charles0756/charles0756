@@ -53,11 +53,13 @@ PentAGI（Penetration testing Artificial General Intelligence）—— 全自主
 
 ### Cairn
 
-通用问题求解引擎 —— "不止 AI 渗透测试"，面向通用状态空间搜索：不预设角色和工作流，给定起点与目标自动搜索路径。
+通用问题求解引擎 —— "不止 AI 渗透测试"，面向通用状态空间搜索。
 
-- **长处**：抽象层级最高，是 ARTEX、Rabbit 等项目的思想源头。
+- **长处**：抽象层级最高，是 ARTEX、Rabbit 等项目的思想源头。TCH 第二届腾讯云黑客松智能渗透挑战赛 610 支战队中**唯一 AK**（全部解出）；核心为黑板架构 + DAG 图驱动的通用问题解决引擎，反对按角色拆分的多 Agent 架构，贯彻 Less Is More。
 - **技术栈**：Python · **许可**：AGPL-3.0
 - **上游**：[oritera/Cairn](https://github.com/oritera/Cairn)
+- **介绍文章**：[国内最强 AI 渗透测试 Agent —— TCH·腾讯云黑客松第二届智能渗透挑战赛 唯一 AK 战队复盘](https://mp.weixin.qq.com/s/DlpEH7bVr0xi0VawPJs3XA)
+
 
 ### sapper-v2
 
@@ -69,11 +71,13 @@ PentAGI（Penetration testing Artificial General Intelligence）—— 全自主
 
 ### Rabbit（Cairn-Y）
 
-基于 [Cairn](https://github.com/oritera/Cairn) 架构改进的 AI 自动化渗透引擎。
+基于 Cairn 架构改进的 AI 自动化渗透引擎。
 
-- **长处**：以**满分**登顶 **Cybench** 评测基准第一；以绝对高分优势登顶 **Tsecbench v1** 第一；**XBOW Validation Benchmarks** 第一。继承 Cairn 事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付。
+- **长处**：以**满分**登顶 **Cybench** 评测基准第一；以绝对高分优势登顶 **Tsecbench v1** 第一；**XBOW Validation Benchmarks** 第一。核心是 **FGS 图**（Fact-Goal-Step）外化世界状态，只有 **Decide / Execute** 两类活动，引入 **Finding** 作为搜索过程的结构化产物；基于 PI 库的极简 Agent Loop（不依赖 Claude Code / CodeX），单题成本从数千元降到几十元。
 - **技术栈**：Python · **许可**：AGPL-3.0
 - **上游**：[Rabbit0007/Rabbit](https://github.com/Rabbit0007/Rabbit)
+- **介绍文章**：[AI 自动化渗透架构 Cairn 满分登顶 TsecBench Cybench —— 众人向左，我偏向右](https://mp.weixin.qq.com/s/uBb5W_V_I5niUG2o4SaESA)
+
 
 ## 行业参考
 
