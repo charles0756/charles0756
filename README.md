@@ -12,11 +12,42 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 | [Gatyusha](https://github.com/charles0756/Gatyusha) | 面向复杂业务系统的安全推理验证系统 | TypeScript | AGPL-3.0 |
 | [pentagi](https://github.com/charles0756/pentagi) | 全自主 AI Agent 系统，可执行复杂渗透测试任务 | Go | MIT |
 | [sapper-v2](https://github.com/charles0756/sapper-v2) | 多智能体自主渗透测试军团（腾讯第三届智能攻防挑战赛线上初赛冠军：634 队第一，8 小时零人工干预，1B tokens 夺冠） | Python | MIT |
+| [Rabbit](https://github.com/charles0756/Rabbit) | 基于事实图、Decide/Execute 闭环与 Pi Worker 的多 Agent 协作平台（Cairn-Y） | Python | AGPL-3.0 |
 | [Cairn](https://github.com/charles0756/Cairn) | 通用 AI 状态空间搜索引擎，首个验证场景为自主渗透测试 | Python | AGPL-3.0 |
 
 ## 项目简介
 
-**ARTEX** — 由 RuoJi6 持续维护的开源 AI 自主渗透测试系统，采用 Go 后端 + Next.js 前端 + PostgreSQL 架构，继承原版完整提交历史。系统基于双图设计，通过 Planner 拆分目标、多 Worker Agent 协作执行，内置资产图、探索图、流量录制、人工审批门、漏洞自动归并与复测能力。支持 Docker 一键部署、多平台预编译二进制、MCP 服务端对接，提供页面一键更新、备份迁移与权限审计，仅用于授权范围内的安全研究与技术验证。
+### Full-Chain-Sentinel-System（全链哨兵）
+- **定位**：一体化网络安全 Agent
+- **长处**：覆盖面最广 —— Web 渗透、Android/iOS App 安全测试、攻防批量打点、自动化应急响应、开源漏洞监测、网络安全检查一站覆盖，适合安全服务交付的自动化辅助。
+
+### CyberStrikeAI
+- **定位**：AI 驱动的安全 agent 工作台
+- **长处**：目标/任务双驱动（Deep Assessments + Batch Tasks），每条 finding 绑定可验证的执行证据；Go + React/Semi Design 单体部署，上手成本低；全球活跃部署第二（19.9%）。
+
+### ARTEX
+- **定位**：AI 自主渗透测试系统（RuoJi6 维护的开发者分支）
+- **长处**：双图设计（资产图 + 探索图）、Planner 拆分目标 + 多 Worker 协作；流量录制、人工审批门、漏洞自动归并与复测；Docker 一键部署、多平台二进制、MCP 服务端、备份迁移、权限审计；全球活跃部署第一（73.6%）。
+
+### Gatyusha
+- **定位**：面向复杂业务系统的安全推理验证系统
+- **长处**：以「业务前提 + 证据」驱动探索，把业务逻辑变化、资源分配、结论修订纳入同一条状态反馈链；擅长 Web/API 安全测试、业务逻辑分析、源码审计与漏洞复测，结论可复核可追溯。
+
+### pentagi
+- **定位**：PentAGI — 全自主 AI Agent 渗透测试系统
+- **长处**：模型无关（OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入），完整的 agent 监督与多实例（tenant）部署，社区最活跃（Discord + Telegram），文档最完整。
+
+### Cairn
+- **定位**：通用问题求解引擎（"不止 AI 渗透测试"，面向通用状态空间搜索）
+- **长处**：不预设角色和工作流，只给定起点与目标就自动搜索路径；是 ARTEX、Rabbit 等项目的思想源头，抽象层级最高。
+
+### sapper-v2
+- **定位**：多智能体自主渗透测试军团（N1nEmAn / 未知聚变实验室）
+- **长处**：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）；GeekCon 2026 AI 挑战赛一等奖；1B tokens 完成比赛，仅为亚军 4.5B 的四分之一，算力效率极高。
+
+### Rabbit（Cairn-Y）
+- **定位**：基于事实图、Decide/Execute 闭环与 Pi Worker 的智能任务协作系统
+- **长处**：继承 Cairn 的事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付；面向授权安全评估的多 Agent 协作平台。
 
 ## 行业参考
 
