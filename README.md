@@ -2,59 +2,78 @@
 
 AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与发布版本，防止原仓库消失后无法追溯。
 
-## 仓库
-
-| 仓库 | 简介 | 技术栈 | 许可 |
-|---|---|---|---|
-| [Full-Chain-Sentinel-System](https://github.com/charles0756/Full-Chain-Sentinel-System) | 全链哨兵：Web 渗透、Android/iOS App 安全测试、攻防批量打点、自动化应急响应、开源漏洞监测 | TypeScript | MIT |
-| [CyberStrikeAI](https://github.com/charles0756/CyberStrikeAI) | AI 驱动的安全 agent 工作台：目标/任务驱动，记录可验证的执行证据 | Go · React | Apache-2.0 |
-| [ARTEX](https://github.com/charles0756/ARTEX) | AI 自主渗透测试系统（原开发者维护分支） | Go · Next.js | AGPL-3.0 |
-| [Gatyusha](https://github.com/charles0756/Gatyusha) | 面向复杂业务系统的安全推理验证系统 | TypeScript | AGPL-3.0 |
-| [pentagi](https://github.com/charles0756/pentagi) | 全自主 AI Agent 系统，可执行复杂渗透测试任务 | Go | MIT |
-| [sapper-v2](https://github.com/charles0756/sapper-v2) | 多智能体自主渗透测试军团（腾讯第三届智能攻防挑战赛线上初赛冠军：634 队第一，8 小时零人工干预，1B tokens 夺冠） | Python | MIT |
-| [Rabbit](https://github.com/charles0756/Rabbit) | 基于事实图、Decide/Execute 闭环与 Pi Worker 的多 Agent 协作平台（Cairn-Y） | Python | AGPL-3.0 |
-| [Cairn](https://github.com/charles0756/Cairn) | 通用 AI 状态空间搜索引擎，首个验证场景为自主渗透测试 | Python | AGPL-3.0 |
-
-## 项目简介
+## 项目
 
 ### Full-Chain-Sentinel-System（全链哨兵）
-- **定位**：一体化网络安全 Agent
-- **长处**：覆盖面最广 —— Web 渗透、Android/iOS App 安全测试、攻防批量打点、自动化应急响应、开源漏洞监测、网络安全检查一站覆盖，适合安全服务交付的自动化辅助。
+
+一体化网络安全 Agent：Web 渗透、Android/iOS App 安全测试、攻防批量打点、自动化应急响应、开源漏洞监测、网络安全检查。
+
+- **长处**：覆盖面最广，适合安全服务交付的自动化辅助。
+- **技术栈**：TypeScript · **许可**：MIT
+- **上游**：[zgsfsec/Full-Chain-Sentinel-System](https://github.com/zgsfsec/Full-Chain-Sentinel-System)
 
 ### CyberStrikeAI
-- **定位**：AI 驱动的安全 agent 工作台
-- **长处**：目标/任务双驱动（Deep Assessments + Batch Tasks），每条 finding 绑定可验证的执行证据；Go + React/Semi Design 单体部署，上手成本低；全球活跃部署第二（19.9%）。
+
+AI 驱动的安全 agent 工作台：目标/任务双驱动，每条 finding 绑定可验证的执行证据。
+
+- **长处**：Deep Assessments + Batch Tasks 双模式；Go + React/Semi Design 单体部署，上手成本低；全球活跃部署第二（19.9%）。
+- **技术栈**：Go · React · **许可**：Apache-2.0
+- **上游**：[Sycun/CyberStrikeAI](https://github.com/Sycun/CyberStrikeAI)
 
 ### ARTEX
-- **定位**：AI 自主渗透测试系统（RuoJi6 维护的开发者分支）
-- **长处**：双图设计（资产图 + 探索图）、Planner 拆分目标 + 多 Worker 协作；流量录制、人工审批门、漏洞自动归并与复测；Docker 一键部署、多平台二进制、MCP 服务端、备份迁移、权限审计；全球活跃部署第一（73.6%）。
+
+由 RuoJi6 持续维护的开源 AI 自主渗透测试系统，采用 Go 后端 + Next.js 前端 + PostgreSQL 架构，继承原版完整提交历史。基于双图设计（资产图 + 探索图），通过 Planner 拆分目标、多 Worker Agent 协作执行，内置流量录制、人工审批门、漏洞自动归并与复测能力。
+
+- **长处**：双图设计 + Planner/Worker 协作；审批门与自动复测；Docker 一键部署、多平台二进制、MCP 服务端、备份迁移与权限审计；全球活跃部署第一（73.6%）。
+- **技术栈**：Go · Next.js · PostgreSQL · **许可**：AGPL-3.0
+- **上游**：[RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX)
 
 ### Gatyusha（喀秋莎）
-- **定位**：面向复杂业务系统的安全推理验证系统（moyunseclab 开源，AGPLv3 持续维护）
-- **长处**：聚焦复杂业务渗透的四个问题 ——
+
+面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。
+
+- **长处**：
   1. **有证据约束的自进化**：有效方法与踩坑经验连同适用条件记录，复用前必须重新验证，错误经验可纠正或停用；
   2. **沿业务往深处挖**：专门 AI 盯角色、权限与业务流程（下单 → 支付 → 退款 → 权益变化），缺条件的步骤留待后续继续；
   3. **知道时间花在哪**：多 AI 共享任务与发现，按线索价值、重复次数与执行耗时调整投入；
-  4. **独立反向探索**：设独立角色挑战「没发现漏洞」的判断（身份、状态覆盖、验证方法），再独立复核取证。
-- **成绩**：团队 TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1；借鉴 Cairn 黑板、ARTEX 调度编排等社区成果。
-
+  4. **独立反向探索**：设独立角色挑战「没发现漏洞」的判断，再独立复核取证。
+- **成绩**：团队 TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1。
+- **技术栈**：TypeScript · **许可**：AGPL-3.0
+- **上游**：[moyunseclab/Gatyusha](https://github.com/moyunseclab/Gatyusha)
+- **介绍文章**：[【Gatyusha 喀秋莎】渗透Agent开源](https://mp.weixin.qq.com/s/Nzh2Oj0VZhBkqJXZsH_AeA)
+- **官网**：[gatyusha.vackbot.com](https://gatyusha.vackbot.com/)
 
 ### pentagi
-- **定位**：PentAGI — 全自主 AI Agent 渗透测试系统
-- **长处**：模型无关（OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入），完整的 agent 监督与多实例（tenant）部署，社区最活跃（Discord + Telegram），文档最完整。
+
+PentAGI（Penetration testing Artificial General Intelligence）—— 全自主 AI Agent 渗透测试系统，可执行复杂渗透任务。
+
+- **长处**：模型无关（OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入）；完整的 agent 监督与多实例部署；社区最活跃（Discord + Telegram），文档最完整。
+- **技术栈**：Go · **许可**：MIT
+- **上游**：[vxcontrol/pentagi](https://github.com/vxcontrol/pentagi)
 
 ### Cairn
-- **定位**：通用问题求解引擎（"不止 AI 渗透测试"，面向通用状态空间搜索）
-- **长处**：不预设角色和工作流，只给定起点与目标就自动搜索路径；是 ARTEX、Rabbit 等项目的思想源头，抽象层级最高。
+
+通用问题求解引擎 —— "不止 AI 渗透测试"，面向通用状态空间搜索：不预设角色和工作流，给定起点与目标自动搜索路径。
+
+- **长处**：抽象层级最高，是 ARTEX、Rabbit 等项目的思想源头。
+- **技术栈**：Python · **许可**：AGPL-3.0
+- **上游**：[oritera/Cairn](https://github.com/oritera/Cairn)
 
 ### sapper-v2
-- **定位**：多智能体自主渗透测试军团（N1nEmAn / 未知聚变实验室）
-- **长处**：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）；GeekCon 2026 AI 挑战赛一等奖；1B tokens 完成比赛，仅为亚军 4.5B 的四分之一，算力效率极高。
+
+多智能体自主渗透测试军团（N1nEmAn / 未知聚变实验室）。
+
+- **长处**：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）；GeekCon 2026 AI 挑战赛一等奖；1B tokens 完成比赛，仅为亚军 4.5B 的四分之一。
+- **技术栈**：Python · **许可**：MIT
+- **上游**：[N1nEmAn/sapper-v2](https://github.com/N1nEmAn/sapper-v2)
 
 ### Rabbit（Cairn-Y）
-- **定位**：基于 [Cairn](https://github.com/oritera/Cairn) 架构改进的 AI 自动化渗透引擎
-- **长处**：以**满分**登顶 **Cybench** 评测基准第一；以绝对高分优势登顶 **Tsecbench v1** 第一；**XBOW Validation Benchmarks** 第一。继承 Cairn 的事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付。
 
+基于 [Cairn](https://github.com/oritera/Cairn) 架构改进的 AI 自动化渗透引擎。
+
+- **长处**：以**满分**登顶 **Cybench** 评测基准第一；以绝对高分优势登顶 **Tsecbench v1** 第一；**XBOW Validation Benchmarks** 第一。继承 Cairn 事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付。
+- **技术栈**：Python · **许可**：AGPL-3.0
+- **上游**：[Rabbit0007/Rabbit](https://github.com/Rabbit0007/Rabbit)
 
 ## 行业参考
 
