@@ -13,6 +13,19 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 | [pentagi](https://github.com/charles0756/pentagi) | 全自主 AI Agent 系统，可执行复杂渗透测试任务 | Go | MIT |
 | [Cairn](https://github.com/charles0756/Cairn) | 通用 AI 状态空间搜索引擎，首个验证场景为自主渗透测试 | Python | AGPL-3.0 |
 
+## 行业参考
+
+根据 [offensive.agency](https://offensive.agency) 的全球监测数据（统计周期 2026-11-17 ~ 11-23），当前全球有超过 15 种 AI 渗透测试 Agent 在活动。本存档中几个项目的活跃 IP 排名：
+
+| 排名 | 项目 | 活跃 IP | 占比 |
+|---|---|---|---|
+| 1 | ARTEX | 3,829 | 73.6% |
+| 2 | CyberStrikeAI | 1,034 | 19.9% |
+| 3 | PentAGI | 635 | 12.2% |
+| 4 | Cairn | 43 | 0.8% |
+
+> 数据来源：[全球AI渗透工具现状：数据全景图](https://mp.weixin.qq.com/s/pniGy7Mr2GhsPmOhZKZifA)（潇湘信安，2026-11）。该统计衡量的是工具在网络上的活跃部署 IP，不代表工具质量或安全性评价。
+
 ## 存档约定
 
 - 所有仓库均为 **fork**，保留上游完整提交历史与版本 tag
@@ -30,3 +43,4 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 ---
 
 > 以上均为第三方开源项目，版权归各自作者所有，遵循各自许可证（MIT / Apache-2.0 / AGPL-3.0）。
+> 本项目仅用于安全研究、学习与**授权范围内**的测试；禁止用于任何未授权的扫描、攻击或破坏行为。
