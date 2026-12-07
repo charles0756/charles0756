@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>charles0756 · AI Security Archive</title>
+<meta name="description" content="AI 安全工具存档与研究，保留完整历史与发布版本。">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --border: rgba(0,0,0,0.08);
+    --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --text: #f5f5f7;
+      --muted: #98989d;
+      --accent: #2997ff;
+      --border: rgba(255,255,255,0.10);
+      --shadow: 0 4px 24px rgba(0,0,0,0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                 "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 96px 0 64px; text-align: center; }
+  .eyebrow {
+    color: var(--accent); font-size: 13px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+    margin: 0 0 20px;
+  }
+  .sub {
+    color: var(--muted); font-size: clamp(16px, 2.2vw, 21px);
+    max-width: 620px; margin: 0 auto;
+  }
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding-bottom: 40px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,0.10); }
+  .card h2 { font-size: 21px; font-weight: 650; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tag {
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .card a {
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 550;
+  }
+  .card a:hover { text-decoration: underline; }
+  .note {
+    border-top: 1px solid var(--border); padding: 40px 0 72px;
+    color: var(--muted); font-size: 13px; text-align: center;
+  }
+  .note a { color: var(--accent); text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding-bottom: 56px; }
+  @media (max-width: 600px) { header { padding: 64px 0 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">AI Security Archive</p>
+    <h1>charles0756</h1>
+    <p class="sub">AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与发布版本，防止原仓库消失后无法追溯。</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <h2>ARTEX</h2>
+      <p>RuoJi6 维护的 AI 自主渗透测试系统。双图设计（资产图 + 探索图），Planner + 多 Worker 协作，内置流量录制、人工审批门、漏洞自动归并与复测。全球活跃部署第一。</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">Next.js</span><span class="tag">AGPL-3.0</span></div>
+      <a href="https://github.com/charles0756/ARTEX">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>CyberStrikeAI</h2>
+      <p>AI 驱动的安全 agent 工作台，目标/任务双驱动，每条 finding 绑定可验证的执行证据。全球活跃部署第二。</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">Apache-2.0</span></div>
+      <a href="https://github.com/charles0756/CyberStrikeAI">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>Full-Chain-Sentinel-System</h2>
+      <p>全链哨兵：Web 渗透、Android/iOS App 安全测试、攻防批量打点、自动化应急响应、开源漏洞监测一体化网络安全 Agent。</p>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">MIT</span></div>
+      <a href="https://github.com/charles0756/Full-Chain-Sentinel-System">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>Gatyusha（喀秋莎）</h2>
+      <p>面向复杂业务系统的安全推理验证系统。有证据约束的自进化、沿业务往深处挖、独立反向探索。TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1。</p>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span></div>
+      <a href="https://github.com/charles0756/Gatyusha">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>sapper-v2</h2>
+      <p>多智能体自主渗透测试军团。腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预），1B tokens 完成比赛，仅为亚军 4.5B 的四分之一。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MIT</span></div>
+      <a href="https://github.com/charles0756/sapper-v2">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>Rabbit（Cairn-Y）</h2>
+      <p>基于 Cairn 架构改进的 AI 自动化渗透引擎。满分登顶 Cybench、Tsecbench v1、XBOW Validation Benchmarks。FGS 图 + Decide/Execute 闭环。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span></div>
+      <a href="https://github.com/charles0756/Rabbit">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>pentagi</h2>
+      <p>PentAGI — 全自主 AI Agent 渗透测试系统。模型无关（OpenAI / Anthropic / Gemini / Ollama / Azure），完整 agent 监督与多实例部署。</p>
+      <div class="tags"><span class="tag">Go</span><span class="tag">MIT</span></div>
+      <a href="https://github.com/charles0756/pentagi">查看仓库 →</a>
+    </article>
+
+    <article class="card">
+      <h2>Cairn</h2>
+      <p>通用问题求解引擎，「不止 AI 渗透测试」。黑板架构 + DAG 图驱动，TCH 第二届 610 支战队唯一 AK。是 ARTEX、Rabbit 等项目的思想源头。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span></div>
+      <a href="https://github.com/charles0756/Cairn">查看仓库 →</a>
+    </article>
+  </main>
+
+  <div class="note">
+    所有仓库均为 fork，保留上游完整历史与 tag；每天 UTC 03:00 自动同步新 tag。
+    <br>仅用于安全研究、学习与授权范围内的测试。
+  </div>
+
+  <footer>© 2026 charles0756 · Built with plain HTML</footer>
+</div>
+</body>
+</html>
