@@ -46,8 +46,9 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 - **长处**：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）；GeekCon 2026 AI 挑战赛一等奖；1B tokens 完成比赛，仅为亚军 4.5B 的四分之一，算力效率极高。
 
 ### Rabbit（Cairn-Y）
-- **定位**：基于事实图、Decide/Execute 闭环与 Pi Worker 的智能任务协作系统
-- **长处**：继承 Cairn 的事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付；面向授权安全评估的多 Agent 协作平台。
+- **定位**：基于 [Cairn](https://github.com/oritera/Cairn) 架构改进的 AI 自动化渗透引擎
+- **长处**：以**满分**登顶 **Cybench** 评测基准第一；以绝对高分优势登顶 **Tsecbench v1** 第一；**XBOW Validation Benchmarks** 第一。继承 Cairn 的事实图思想，Server 保存唯一状态，Decide/Execute 闭环保证每一步可验证、可追踪、可交付。
+
 
 ## 行业参考
 
