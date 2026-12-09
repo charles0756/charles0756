@@ -2,7 +2,7 @@
 
 AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与发布版本，防止原仓库消失后无法追溯。
 
-> 🌐 **[在线主页 / Live site](https://charles0756.github.io/charles0756/)** — 8 个项目一览（截图、架构、Benchmark 成绩）
+> 🌐 **[在线主页 / Live site](https://charles0756.github.io/charles0756/)** — 14 个项目一览（4 个分类，含截图、架构、Benchmark 成绩）
 
 ## 存档项目
 
@@ -11,7 +11,7 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 ## 约定
 
 - 所有仓库均为 **fork**，保留上游完整提交历史与版本 tag
-- 每天 **UTC 03:00** 自动同步上游新 tag
+- 每天 **UTC 03:00** 自动同步上游新 tag 与 Release 说明（仅文本，不含附件）
 - 源码更新手动 **Sync fork**；取发布版源码用 `git checkout vX.Y.Z`
 - 不启用上游的构建/发布 workflow，避免无效 CI
 
