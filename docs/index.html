@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>charles0756 · AI Security Archive</title>
-<meta name="description" content="AI 安全工具存档与研究：8 个开源项目的完整历史、截图与版本。">
+<meta name="description" content="AI 安全工具存档与研究：11 个开源项目的完整历史、截图与版本，按定位分类。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
@@ -68,6 +68,20 @@
   h2.section { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; letter-spacing: -0.02em; margin: 96px 0 8px; }
   .section-sub { color: var(--muted); font-size: 16px; margin: 0 0 32px; }
 
+  /* category overview cards */
+  .groups { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .group {
+    display: block; text-decoration: none; color: var(--text);
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 26px; box-shadow: var(--shadow);
+    border-top: 4px solid var(--c);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .group:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,0.10); }
+  .group h3 { margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .group p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+  .group span { font-size: 13px; font-weight: 600; color: var(--c); }
+
   .matrix { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .mcard {
     display: block; text-decoration: none; color: var(--text);
@@ -81,26 +95,31 @@
   .mcard p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
   .mtag { font-size: 12px; font-weight: 600; color: var(--c); }
 
-  .detail { margin: 84px 0; }
+  .cat { border-top: 2px solid var(--border); margin-top: 72px; padding-top: 8px; }
+  .cat-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .cat-head h2 { margin-bottom: 8px; }
+  .cat-head .count { color: var(--muted); font-size: 14px; }
+
+  .detail { margin: 72px 0; }
   .detail .head { max-width: 760px; margin-bottom: 28px; }
   .detail .head .eyebrow { color: var(--c); }
-  .detail h2 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.1; }
+  .detail h3 { font-size: clamp(26px, 4vw, 40px); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.12; }
   .detail .lead { color: var(--muted); font-size: 18px; margin: 0; }
   .detail .body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }
   .detail.alt .body { direction: rtl; }
   .detail.alt .body > * { direction: ltr; }
   .shot {
     border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
-    box-shadow: 0 18px 48px rgba(0,0,0,0.14); background: var(--card);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.14); background: var(--card); margin: 0;
   }
   .shot img { display: block; width: 100%; height: auto; }
   .abstract {
-    border-radius: 18px; min-height: 280px; display: flex; flex-direction: column;
+    border-radius: 18px; min-height: 260px; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px;
     background: radial-gradient(120% 120% at 20% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 62%), var(--card);
     border: 1px solid var(--border); box-shadow: var(--shadow);
   }
-  .abstract .glyph { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: var(--c); line-height: 1; }
+  .abstract .glyph { font-size: 70px; font-weight: 700; letter-spacing: -0.03em; color: var(--c); line-height: 1; }
   .abstract small { color: var(--muted); font-size: 12.5px; }
   .detail ul { margin: 0 0 20px; padding-left: 0; list-style: none; }
   .detail ul li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 16px; }
@@ -130,21 +149,31 @@
   .fact span { color: var(--muted); font-size: 14px; }
 
   .note { border-top: 1px solid var(--border); margin-top: 80px; padding: 36px 0; color: var(--muted); font-size: 14px; text-align: center; }
-  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding-bottom: 56px; }
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding-bottom: 72px; }
+
+  .totop {
+    position: fixed; right: 24px; bottom: 24px; z-index: 60;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text); text-decoration: none; font-size: 18px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  }
+  .totop.show { opacity: 1; pointer-events: auto; }
 
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .mcard, .tl-bar, .reveal { transition: none !important; }
+    .mcard, .group, .tl-bar, .reveal, .totop { transition: none !important; }
     .reveal { opacity: 1; transform: none; }
-    .mcard:hover { transform: none; }
+    .mcard:hover, .group:hover { transform: none; }
   }
   @media (prefers-contrast: more) {
     :root { --muted: #48484a; --border: rgba(0,0,0,0.28); }
     @media (prefers-color-scheme: dark) { :root { --muted: #d1d1d6; --border: rgba(255,255,255,0.30); } }
-    .mcard, .shot, .eco, .fact, .timeline { border-width: 2px; }
+    .mcard, .group, .shot, .eco, .fact, .timeline { border-width: 2px; }
   }
   @media (max-width: 860px) {
     .detail .body { grid-template-columns: 1fr; gap: 22px; }
@@ -153,10 +182,11 @@
   }
   @media (max-width: 600px) {
     header.hero { padding: 72px 0 40px; }
-    .topnav nav { gap: 14px; }
-    .topnav nav a { font-size: 13px; }
+    .topnav nav { gap: 12px; }
+    .topnav nav a { font-size: 12.5px; }
     .timeline { padding: 20px; }
-    .detail { margin: 64px 0; }
+    .detail { margin: 56px 0; }
+    .totop { right: 16px; bottom: 16px; }
   }
 </style>
 </head>
@@ -165,7 +195,9 @@
   <div class="inner">
     <a class="brand" href="#top">charles0756</a>
     <nav>
-      <a href="#projects">项目</a>
+      <a href="#agents">Agent</a>
+      <a href="#engines">引擎</a>
+      <a href="#tools">工具</a>
       <a href="#ecosystem">生态</a>
       <a href="#archive">存档</a>
     </nav>
@@ -180,267 +212,319 @@
 
     <div class="timeline reveal" aria-label="各项目 tag 数量">
       <h2>版本 tag 数量</h2>
-      <div class="tl-row" style="--c:#0071e3; --w:78%"><span>ARTEX</span><div class="tl-track"><div class="tl-bar"></div></div><b>18</b></div>
       <div class="tl-row" style="--c:#34c759; --w:100%"><span>CyberStrikeAI</span><div class="tl-track"><div class="tl-bar"></div></div><b>156</b></div>
+      <div class="tl-row" style="--c:#0071e3; --w:78%"><span>ARTEX</span><div class="tl-track"><div class="tl-bar"></div></div><b>22</b></div>
+      <div class="tl-row" style="--c:#00c7be; --w:56%"><span>pentagi</span><div class="tl-track"><div class="tl-bar"></div></div><b>10</b></div>
       <div class="tl-row" style="--c:#ff9500; --w:45%"><span>Full-Chain</span><div class="tl-track"><div class="tl-bar"></div></div><b>6</b></div>
+      <div class="tl-row" style="--c:#ff2d55; --w:34%"><span>StrikeAgent</span><div class="tl-track"><div class="tl-bar"></div></div><b>5</b></div>
       <div class="tl-row" style="--c:#af52de; --w:41%"><span>Gatyusha</span><div class="tl-track"><div class="tl-bar"></div></div><b>5</b></div>
+      <div class="tl-row" style="--c:#30d158; --w:26%"><span>CipherBridge</span><div class="tl-track"><div class="tl-bar"></div></div><b>3</b></div>
+      <div class="tl-row" style="--c:#30b0c7; --w:32%"><span>Cairn</span><div class="tl-track"><div class="tl-bar"></div></div><b>3</b></div>
       <div class="tl-row" style="--c:#ff3b30; --w:18%"><span>sapper-v2</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
       <div class="tl-row" style="--c:#5856d6; --w:18%"><span>Rabbit</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
-      <div class="tl-row" style="--c:#00c7be; --w:56%"><span>pentagi</span><div class="tl-track"><div class="tl-bar"></div></div><b>10</b></div>
-      <div class="tl-row" style="--c:#30b0c7; --w:32%"><span>Cairn</span><div class="tl-track"><div class="tl-bar"></div></div><b>3</b></div>
       <div class="tl-row" style="--c:#0a84ff; --w:2%"><span>Ncode</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
-      <div class="tl-row" style="--c:#ff2d55; --w:34%"><span>StrikeAgent</span><div class="tl-track"><div class="tl-bar"></div></div><b>5</b></div>
-      <div class="tl-row" style="--c:#30d158; --w:26%"><span>CipherBridge</span><div class="tl-track"><div class="tl-bar"></div></div><b>3</b></div>
     </div>
   </header>
 
-  <section id="projects">
-    <h2 class="section">项目矩阵</h2>
-    <p class="section-sub">点击卡片跳到详情 · 8 个项目，约 200 个版本 tag</p>
+  <section id="overview">
+    <h2 class="section">分类</h2>
+    <p class="section-sub">11 个项目按定位分为三类，点击进入对应分组。</p>
+    <div class="groups">
+      <a class="group" href="#agents" style="--c:#0071e3">
+        <h3>自主渗透 Agent</h3>
+        <p>自带规划、执行与证据闭环的完整系统</p>
+        <span>6 个项目 →</span>
+      </a>
+      <a class="group" href="#engines" style="--c:#30b0c7">
+        <h3>架构与引擎</h3>
+        <p>提供通用抽象，被其他项目借鉴的核心框架</p>
+        <span>3 个项目 →</span>
+      </a>
+      <a class="group" href="#tools" style="--c:#30d158">
+        <h3>垂直工具</h3>
+        <p>针对特定场景（加解密、全链路）的专用工具</p>
+        <span>2 个项目 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORY 1: AGENTS ==================== -->
+  <section class="cat" id="agents">
+    <div class="cat-head">
+      <h2 class="section">自主渗透 Agent</h2>
+      <span class="count">6 个项目</span>
+    </div>
+    <p class="section-sub">自带规划与执行，能独立完成从侦察到报告的完整链路。</p>
+
     <div class="matrix">
       <a class="mcard" href="#artex" style="--c:#0071e3"><h3>ARTEX</h3><p>双图 + Planner/Worker，审批门与自动复测</p><span class="mtag">全球活跃第一</span></a>
       <a class="mcard" href="#csai" style="--c:#34c759"><h3>CyberStrikeAI</h3><p>目标/任务双驱动，证据绑定</p><span class="mtag">全球活跃第二</span></a>
-      <a class="mcard" href="#fcs" style="--c:#ff9500"><h3>Full-Chain-Sentinel</h3><p>Web + 移动端 + 应急响应全链路</p><span class="mtag">覆盖最广</span></a>
-      <a class="mcard" href="#gatyusha" style="--c:#af52de"><h3>Gatyusha</h3><p>复杂业务推理验证，反向探索</p><span class="mtag">TCH1 第二</span></a>
-      <a class="mcard" href="#sapper" style="--c:#ff3b30"><h3>sapper-v2</h3><p>多智能体渗透军团，极致 token 效率</p><span class="mtag">TCH3 冠军</span></a>
-      <a class="mcard" href="#rabbit" style="--c:#5856d6"><h3>Rabbit（Cairn-Y）</h3><p>FGS 图 + Decide/Execute 闭环</p><span class="mtag">Cybench 满分第一</span></a>
       <a class="mcard" href="#pentagi" style="--c:#00c7be"><h3>pentagi</h3><p>模型无关，多实例部署</p><span class="mtag">社区最活跃</span></a>
-      <a class="mcard" href="#cairn" style="--c:#30b0c7"><h3>Cairn</h3><p>黑板 + DAG，通用状态空间搜索</p><span class="mtag">思想源头</span></a>
+      <a class="mcard" href="#sapper" style="--c:#ff3b30"><h3>sapper-v2</h3><p>多智能体渗透军团，极致 token 效率</p><span class="mtag">TCH3 冠军</span></a>
       <a class="mcard" href="#ncode" style="--c:#0a84ff"><h3>Ncode</h3><p>人机协同 + 强门禁 + 证据闭环</p><span class="mtag">六榜前列</span></a>
       <a class="mcard" href="#strike" style="--c:#ff2d55"><h3>StrikeAgent</h3><p>分形覆叠，自监督/自进化</p><span class="mtag">夜安团队</span></a>
+    </div>
+
+    <article class="detail reveal" id="artex" style="--c:#0071e3">
+      <div class="head">
+        <p class="eyebrow">AGENT 01 · AGPL-3.0</p>
+        <h3>ARTEX</h3>
+        <p class="lead">RuoJi6 持续维护的开源 AI 自主渗透测试系统，Go 后端 + Next.js 前端 + PostgreSQL，继承原版完整提交历史。</p>
+      </div>
+      <div class="body">
+        <figure class="shot"><img src="img/artex-dashboard.jpg" alt="ARTEX 仪表盘" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>双图设计</strong>：资产图 + 探索图，Planner 拆分目标、多 Worker Agent 协作执行</li>
+            <li><strong>证据与复核</strong>：流量录制、人工审批门、漏洞自动归并与复测</li>
+            <li><strong>交付能力</strong>：Docker 一键部署、多平台二进制、MCP 服务端、备份迁移、权限审计</li>
+            <li><strong>行业数据</strong>：全球活跃部署第一（73.6%）</li>
+          </ul>
+          <div class="tags"><span class="tag">Go</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">AGPL-3.0</span></div>
+          <div class="links"><a href="https://github.com/charles0756/ARTEX">仓库 →</a><a href="https://github.com/RuoJi6/ARTEX">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail alt reveal" id="csai" style="--c:#34c759">
+      <div class="head">
+        <p class="eyebrow">AGENT 02 · Apache-2.0</p>
+        <h3>CyberStrikeAI</h3>
+        <p class="lead">AI 驱动的安全 agent 工作台，Sycun 接手的社区延续版。</p>
+      </div>
+      <div class="body">
+        <figure class="shot"><img src="img/csai-dashboard.jpg" alt="CyberStrikeAI 仪表盘" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>双模式驱动</strong>：Deep Assessments（目标驱动）+ Batch Tasks（任务列表驱动）</li>
+            <li><strong>证据绑定</strong>：每条 finding 关联可验证的执行证据，报告可复核</li>
+            <li><strong>部署简单</strong>：Go + React/Semi Design 单体部署，资源占用低</li>
+            <li><strong>行业数据</strong>：全球活跃部署第二（19.9%）</li>
+          </ul>
+          <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">Semi Design</span><span class="tag">Apache-2.0</span></div>
+          <div class="links"><a href="https://github.com/charles0756/CyberStrikeAI">仓库 →</a><a href="https://github.com/Sycun/CyberStrikeAI">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail reveal" id="pentagi" style="--c:#00c7be">
+      <div class="head">
+        <p class="eyebrow">AGENT 03 · MIT</p>
+        <h3>pentagi</h3>
+        <p class="lead">PentAGI —— 全自主 AI Agent 渗透测试系统，可执行复杂渗透任务。</p>
+      </div>
+      <div class="body">
+        <figure class="shot"><img src="img/pentagi-banner.jpg" alt="PentAGI" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>模型无关</strong>：OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入</li>
+            <li><strong>运维完善</strong>：完整 agent 监督、多实例（tenant）部署</li>
+            <li><strong>社区活跃</strong>：Discord + Telegram，文档最完整（README 4000+ 行）</li>
+          </ul>
+          <div class="tags"><span class="tag">Go</span><span class="tag">MIT</span><span class="tag">Docker</span></div>
+          <div class="links"><a href="https://github.com/charles0756/pentagi">仓库 →</a><a href="https://github.com/vxcontrol/pentagi">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail alt reveal" id="sapper" style="--c:#ff3b30">
+      <div class="head">
+        <p class="eyebrow">AGENT 04 · MIT</p>
+        <h3>sapper-v2</h3>
+        <p class="lead">N1nEmAn / 未知聚变实验室打造的多智能体自主渗透测试军团。</p>
+      </div>
+      <div class="body">
+        <div class="abstract"><span class="glyph">S2</span><small>上游仓库未提供截图</small></div>
+        <div>
+          <ul>
+            <li><strong>比赛成绩</strong>：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）</li>
+            <li><strong>奖项</strong>：GeekCon 2026 AI 挑战赛一等奖</li>
+            <li><strong>算力效率</strong>：1B tokens 完成比赛，仅为亚军 4.5B 的四分之一；同样 85 个 flag 但快 25 秒</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Shell</span><span class="tag">MIT</span></div>
+          <div class="links"><a href="https://github.com/charles0756/sapper-v2">仓库 →</a><a href="https://github.com/N1nEmAn/sapper-v2">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail reveal" id="ncode" style="--c:#0a84ff">
+      <div class="head">
+        <p class="eyebrow">AGENT 05 · MIT</p>
+        <h3>Ncode</h3>
+        <p class="lead">授权渗透测试 agent：人机协同、强门禁、证据闭环。</p>
+      </div>
+      <div class="body">
+        <div class="abstract"><span class="glyph">N</span><small>上游仓库未提供截图</small></div>
+        <div>
+          <ul>
+            <li><strong>榜单成绩</strong>：TSecBench / XBOW / Cybench 六榜前列</li>
+            <li><strong>人机协同</strong>：强门禁设计，关键动作需要人工确认</li>
+            <li><strong>证据闭环</strong>：每一步结论都有可验证的证据支撑</li>
+          </ul>
+          <div class="tags"><span class="tag">MIT</span></div>
+          <div class="links"><a href="https://github.com/charles0756/Ncode">仓库 →</a><a href="https://github.com/N0b1e6/Ncode">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail alt reveal" id="strike" style="--c:#ff2d55">
+      <div class="head">
+        <p class="eyebrow">AGENT 06 · AGPL-3.0</p>
+        <h3>StrikeAgent_AtkBrain-Flash</h3>
+        <p class="lead">由夜安团队研发的 AI Agent 渗透测试平台。</p>
+      </div>
+      <div class="body">
+        <div class="abstract"><span class="glyph">SA</span><small>上游仓库未提供截图</small></div>
+        <div>
+          <ul>
+            <li><strong>分形覆叠</strong>：自监督、自循环、自进化</li>
+            <li><strong>寻宝机制</strong>：首创的探索-发现闭环</li>
+            <li><strong>三段式上升结构</strong>：覆叠式能力演进</li>
+          </ul>
+          <div class="tags"><span class="tag">AGPL-3.0</span></div>
+          <div class="links"><a href="https://github.com/charles0756/StrikeAgent_AtkBrain-Flash">仓库 →</a><a href="https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash">上游 →</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== CATEGORY 2: ENGINES ==================== -->
+  <section class="cat" id="engines">
+    <div class="cat-head">
+      <h2 class="section">架构与引擎</h2>
+      <span class="count">3 个项目</span>
+    </div>
+    <p class="section-sub">不预设具体渗透流程，提供可被其他 Agent 借鉴的底层抽象。</p>
+
+    <div class="matrix">
+      <a class="mcard" href="#cairn" style="--c:#30b0c7"><h3>Cairn</h3><p>黑板 + DAG，通用状态空间搜索</p><span class="mtag">思想源头</span></a>
+      <a class="mcard" href="#rabbit" style="--c:#5856d6"><h3>Rabbit（Cairn-Y）</h3><p>FGS 图 + Decide/Execute 闭环</p><span class="mtag">Cybench 满分第一</span></a>
+      <a class="mcard" href="#gatyusha" style="--c:#af52de"><h3>Gatyusha</h3><p>复杂业务推理验证，反向探索</p><span class="mtag">TCH1 第二</span></a>
+    </div>
+
+    <article class="detail reveal" id="cairn" style="--c:#30b0c7">
+      <div class="head">
+        <p class="eyebrow">ENGINE 01 · AGPL-3.0</p>
+        <h3>Cairn</h3>
+        <p class="lead">通用问题求解引擎，「不止 AI 渗透测试」，面向通用状态空间搜索。</p>
+      </div>
+      <div class="body">
+        <figure class="shot"><img src="img/cairn-runtime.jpg" alt="Cairn 运行时" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>极简哲学</strong>：0 Skill、0 RAG、0 MCP，反对按角色拆分的多 Agent 架构</li>
+            <li><strong>黑板 + DAG</strong>：Cairn Server + Dispatcher 驱动的通用问题解决引擎</li>
+            <li><strong>比赛成绩</strong>：TCH 第二届 610 支战队中唯一 AK（全部解出）</li>
+            <li><strong>影响力</strong>：ARTEX、Rabbit、Gatyusha 等项目的思想源头</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span></div>
+          <div class="links"><a href="https://github.com/charles0756/Cairn">仓库 →</a><a href="https://github.com/oritera/Cairn">上游 →</a><a href="https://mp.weixin.qq.com/s/DlpEH7bVr0xi0VawPJs3XA">介绍文章 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail alt reveal" id="rabbit" style="--c:#5856d6">
+      <div class="head">
+        <p class="eyebrow">ENGINE 02 · AGPL-3.0</p>
+        <h3>Rabbit（Cairn-Y）</h3>
+        <p class="lead">基于 Cairn 架构改进的 AI 自动化渗透引擎。</p>
+      </div>
+      <div class="body">
+        <figure class="shot"><img src="img/rabbit-dashboard-2026.jpg" alt="Rabbit 仪表盘" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>评测成绩</strong>：满分登顶 Cybench 第一；绝对高分登顶 Tsecbench v1 第一；XBOW Validation Benchmarks 第一</li>
+            <li><strong>FGS 图</strong>：Fact-Goal-Step 外化世界状态，只有 Decide / Execute 两类活动</li>
+            <li><strong>Finding</strong>：把搜索过程中发现的东西结构化，而不只关注最终 Goal</li>
+            <li><strong>极简工程</strong>：基于 PI 库的 Agent Loop，单题成本从数千元降到几十元</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span><span class="tag">PI Harness</span></div>
+          <div class="links"><a href="https://github.com/charles0756/Rabbit">仓库 →</a><a href="https://github.com/Rabbit0007/Rabbit">上游 →</a><a href="https://mp.weixin.qq.com/s/uBb5W_V_I5niUG2o4SaESA">介绍文章 →</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail reveal" id="gatyusha" style="--c:#af52de">
+      <div class="head">
+        <p class="eyebrow">ENGINE 03 · AGPL-3.0</p>
+        <h3>Gatyusha（喀秋莎）</h3>
+        <p class="lead">面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。</p>
+      </div>
+      <div class="body">
+        <div class="abstract"><span class="glyph">G</span><small>上游仓库未提供截图</small></div>
+        <div>
+          <ul>
+            <li><strong>有证据约束的自进化</strong>：有效方法与踩坑经验连同条件记录，复用前必须重新验证</li>
+            <li><strong>沿业务往深处挖</strong>：盯角色、权限与业务流程（下单 → 支付 → 退款 → 权益），缺条件的步骤留待后续</li>
+            <li><strong>时间分配</strong>：多 AI 共享任务与发现，按线索价值、重复次数与耗时调整投入</li>
+            <li><strong>独立反向探索</strong>：设独立角色挑战「没发现漏洞」的判断，再独立复核取证</li>
+            <li><strong>成绩</strong>：TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1</li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span><span class="tag">Self-hosted</span></div>
+          <div class="links"><a href="https://github.com/charles0756/Gatyusha">仓库 →</a><a href="https://github.com/moyunseclab/Gatyusha">上游 →</a><a href="https://mp.weixin.qq.com/s/Nzh2Oj0VZhBkqJXZsH_AeA">介绍文章 →</a><a href="https://gatyusha.vackbot.com/">官网 →</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== CATEGORY 3: TOOLS ==================== -->
+  <section class="cat" id="tools">
+    <div class="cat-head">
+      <h2 class="section">垂直工具</h2>
+      <span class="count">2 个项目</span>
+    </div>
+    <p class="section-sub">面向特定场景的专用工具，覆盖范围窄但深度足。</p>
+
+    <div class="matrix">
+      <a class="mcard" href="#fcs" style="--c:#ff9500"><h3>Full-Chain-Sentinel</h3><p>Web + 移动端 + 应急响应全链路</p><span class="mtag">覆盖最广</span></a>
       <a class="mcard" href="#cipher" style="--c:#30d158"><h3>CipherBridge</h3><p>APP/Web 加解密逆向</p><span class="mtag">可视化解密</span></a>
     </div>
-  </section>
 
-  <section class="detail reveal" id="artex" style="--c:#0071e3">
-    <div class="head">
-      <p class="eyebrow">Project 01 · AGPL-3.0</p>
-      <h2>ARTEX</h2>
-      <p class="lead">RuoJi6 持续维护的开源 AI 自主渗透测试系统，Go 后端 + Next.js 前端 + PostgreSQL，继承原版完整提交历史。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/artex-dashboard.jpg" alt="ARTEX 仪表盘" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>双图设计</strong>：资产图 + 探索图，Planner 拆分目标、多 Worker Agent 协作执行</li>
-          <li><strong>证据与复核</strong>：流量录制、人工审批门、漏洞自动归并与复测</li>
-          <li><strong>交付能力</strong>：Docker 一键部署、多平台二进制、MCP 服务端、备份迁移、权限审计</li>
-          <li><strong>行业数据</strong>：全球活跃部署第一（73.6%）</li>
-        </ul>
-        <div class="tags"><span class="tag">Go</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">AGPL-3.0</span></div>
-        <div class="links"><a href="https://github.com/charles0756/ARTEX">仓库 →</a><a href="https://github.com/RuoJi6/ARTEX">上游 →</a></div>
+    <article class="detail reveal" id="fcs" style="--c:#ff9500">
+      <div class="head">
+        <p class="eyebrow">TOOL 01 · MIT</p>
+        <h3>Full-Chain-Sentinel-System</h3>
+        <p class="lead">一体化网络安全 Agent，用于安全服务交付自动化辅助。</p>
       </div>
-    </div>
-  </section>
-
-  <section class="detail alt reveal" id="csai" style="--c:#34c759">
-    <div class="head">
-      <p class="eyebrow">Project 02 · Apache-2.0</p>
-      <h2>CyberStrikeAI</h2>
-      <p class="lead">AI 驱动的安全 agent 工作台，Sycun 接手的社区延续版。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/csai-dashboard.jpg" alt="CyberStrikeAI 仪表盘" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>双模式驱动</strong>：Deep Assessments（目标驱动）+ Batch Tasks（任务列表驱动）</li>
-          <li><strong>证据绑定</strong>：每条 finding 关联可验证的执行证据，报告可复核</li>
-          <li><strong>部署简单</strong>：Go + React/Semi Design 单体部署，资源占用低</li>
-          <li><strong>行业数据</strong>：全球活跃部署第二（19.9%）</li>
-        </ul>
-        <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">Semi Design</span><span class="tag">Apache-2.0</span></div>
-        <div class="links"><a href="https://github.com/charles0756/CyberStrikeAI">仓库 →</a><a href="https://github.com/Sycun/CyberStrikeAI">上游 →</a></div>
+      <div class="body">
+        <figure class="shot"><img src="img/fcs-dashboard.jpg" alt="全链哨兵仪表盘" loading="lazy"></figure>
+        <div>
+          <ul>
+            <li><strong>覆盖面最广</strong>：Web 渗透 + Android/iOS App 安全测试 + 攻防批量打点</li>
+            <li><strong>运营闭环</strong>：自动化应急响应、开源漏洞监测、网络安全检查</li>
+            <li><strong>适用场景</strong>：安全服务交付、批量资产排查</li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">MIT</span></div>
+          <div class="links"><a href="https://github.com/charles0756/Full-Chain-Sentinel-System">仓库 →</a><a href="https://github.com/zgsfsec/Full-Chain-Sentinel-System">上游 →</a></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section class="detail reveal" id="fcs" style="--c:#ff9500">
-    <div class="head">
-      <p class="eyebrow">Project 03 · MIT</p>
-      <h2>Full-Chain-Sentinel-System</h2>
-      <p class="lead">一体化网络安全 Agent，用于安全服务交付自动化辅助。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/fcs-dashboard.jpg" alt="全链哨兵仪表盘" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>覆盖面最广</strong>：Web 渗透 + Android/iOS App 安全测试 + 攻防批量打点</li>
-          <li><strong>运营闭环</strong>：自动化应急响应、开源漏洞监测、网络安全检查</li>
-          <li><strong>适用场景</strong>：安全服务交付、批量资产排查</li>
-        </ul>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">MIT</span></div>
-        <div class="links"><a href="https://github.com/charles0756/Full-Chain-Sentinel-System">仓库 →</a><a href="https://github.com/zgsfsec/Full-Chain-Sentinel-System">上游 →</a></div>
+    <article class="detail alt reveal" id="cipher" style="--c:#30d158">
+      <div class="head">
+        <p class="eyebrow">TOOL 02</p>
+        <h3>CipherBridge（密桥）</h3>
+        <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 —— 把加密流量「翻译」成明文，改完自动加密发回。</p>
       </div>
-    </div>
-  </section>
-
-  <section class="detail alt reveal" id="gatyusha" style="--c:#af52de">
-    <div class="head">
-      <p class="eyebrow">Project 04 · AGPL-3.0</p>
-      <h2>Gatyusha（喀秋莎）</h2>
-      <p class="lead">面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。</p>
-    </div>
-    <div class="body">
-      <div class="abstract"><span class="glyph">G</span><small>上游仓库未提供截图</small></div>
-      <div>
-        <ul>
-          <li><strong>有证据约束的自进化</strong>：有效方法与踩坑经验连同条件记录，复用前必须重新验证</li>
-          <li><strong>沿业务往深处挖</strong>：盯角色、权限与业务流程（下单 → 支付 → 退款 → 权益），缺条件的步骤留待后续</li>
-          <li><strong>时间分配</strong>：多 AI 共享任务与发现，按线索价值、重复次数与耗时调整投入</li>
-          <li><strong>独立反向探索</strong>：设独立角色挑战「没发现漏洞」的判断，再独立复核取证</li>
-          <li><strong>成绩</strong>：TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1</li>
-        </ul>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span><span class="tag">Self-hosted</span></div>
-        <div class="links"><a href="https://github.com/charles0756/Gatyusha">仓库 →</a><a href="https://github.com/moyunseclab/Gatyusha">上游 →</a><a href="https://mp.weixin.qq.com/s/Nzh2Oj0VZhBkqJXZsH_AeA">介绍文章 →</a><a href="https://gatyusha.vackbot.com/">官网 →</a></div>
+      <div class="body">
+        <div class="abstract"><span class="glyph">CB</span><small>上游仓库未提供截图</small></div>
+        <div>
+          <ul>
+            <li><strong>Burp 双向桥接</strong>：解密端(8083) → Burp(8080) → 加密端(8081)，抓包看明文、改包自动重新加密</li>
+            <li><strong>可视化配置</strong>：AES / DES / 3DES / SM4 / RSA 等加解密流程</li>
+            <li><strong>插件生成</strong>：自动生成可直接 mitmdump -s 加载的插件代码</li>
+            <li><strong>实用能力</strong>：编码识别（Base64 / Hex / JWT）、项目导入导出（.cbproj.zip）</li>
+            <li><strong>AI Agent</strong>：识别加解密、分析密钥、JS 逆向、绕过前端检测</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">mitmproxy</span><span class="tag">Burp</span></div>
+          <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ">介绍文章 →</a></div>
+        </div>
       </div>
-    </div>
+    </article>
   </section>
 
-  <section class="detail reveal" id="sapper" style="--c:#ff3b30">
-    <div class="head">
-      <p class="eyebrow">Project 05 · MIT</p>
-      <h2>sapper-v2</h2>
-      <p class="lead">N1nEmAn / 未知聚变实验室打造的多智能体自主渗透测试军团。</p>
-    </div>
-    <div class="body">
-      <div class="abstract"><span class="glyph">S2</span><small>上游仓库未提供截图</small></div>
-      <div>
-        <ul>
-          <li><strong>比赛成绩</strong>：腾讯第三届智能攻防挑战赛线上初赛冠军（634 队第一，8 小时零人工干预）</li>
-          <li><strong>奖项</strong>：GeekCon 2026 AI 挑战赛一等奖</li>
-          <li><strong>算力效率</strong>：1B tokens 完成比赛，仅为亚军 4.5B 的四分之一；同样 85 个 flag 但快 25 秒</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Shell</span><span class="tag">MIT</span></div>
-        <div class="links"><a href="https://github.com/charles0756/sapper-v2">仓库 →</a><a href="https://github.com/N1nEmAn/sapper-v2">上游 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail alt reveal" id="rabbit" style="--c:#5856d6">
-    <div class="head">
-      <p class="eyebrow">Project 06 · AGPL-3.0</p>
-      <h2>Rabbit（Cairn-Y）</h2>
-      <p class="lead">基于 Cairn 架构改进的 AI 自动化渗透引擎。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/rabbit-dashboard-2026.jpg" alt="Rabbit 仪表盘" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>评测成绩</strong>：满分登顶 Cybench 第一；绝对高分登顶 Tsecbench v1 第一；XBOW Validation Benchmarks 第一</li>
-          <li><strong>FGS 图</strong>：Fact-Goal-Step 外化世界状态，只有 Decide / Execute 两类活动</li>
-          <li><strong>Finding</strong>：把搜索过程中发现的东西结构化，而不只关注最终 Goal</li>
-          <li><strong>极简工程</strong>：基于 PI 库的 Agent Loop，单题成本从数千元降到几十元</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span><span class="tag">PI Harness</span></div>
-        <div class="links"><a href="https://github.com/charles0756/Rabbit">仓库 →</a><a href="https://github.com/Rabbit0007/Rabbit">上游 →</a><a href="https://mp.weixin.qq.com/s/uBb5W_V_I5niUG2o4SaESA">介绍文章 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail reveal" id="pentagi" style="--c:#00c7be">
-    <div class="head">
-      <p class="eyebrow">Project 07 · MIT</p>
-      <h2>pentagi</h2>
-      <p class="lead">PentAGI —— 全自主 AI Agent 渗透测试系统，可执行复杂渗透任务。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/pentagi-banner.jpg" alt="PentAGI" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>模型无关</strong>：OpenAI / Anthropic / Gemini / Ollama / Azure 均可接入</li>
-          <li><strong>运维完善</strong>：完整 agent 监督、多实例（tenant）部署</li>
-          <li><strong>社区活跃</strong>：Discord + Telegram，文档最完整（README 4000+ 行）</li>
-        </ul>
-        <div class="tags"><span class="tag">Go</span><span class="tag">MIT</span><span class="tag">Docker</span></div>
-        <div class="links"><a href="https://github.com/charles0756/pentagi">仓库 →</a><a href="https://github.com/vxcontrol/pentagi">上游 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail alt reveal" id="cairn" style="--c:#30b0c7">
-    <div class="head">
-      <p class="eyebrow">Project 08 · AGPL-3.0</p>
-      <h2>Cairn</h2>
-      <p class="lead">通用问题求解引擎，「不止 AI 渗透测试」，面向通用状态空间搜索。</p>
-    </div>
-    <div class="body">
-      <figure class="shot" style="margin:0"><img src="img/cairn-runtime.jpg" alt="Cairn 运行时" loading="lazy"></figure>
-      <div>
-        <ul>
-          <li><strong>极简哲学</strong>：0 Skill、0 RAG、0 MCP，反对按角色拆分的多 Agent 架构</li>
-          <li><strong>黑板 + DAG</strong>：Cairn Server + Dispatcher 驱动的通用问题解决引擎</li>
-          <li><strong>比赛成绩</strong>：TCH 第二届 610 支战队中唯一 AK（全部解出）</li>
-          <li><strong>影响力</strong>：ARTEX、Rabbit、Gatyusha 等项目的思想源头</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span></div>
-        <div class="links"><a href="https://github.com/charles0756/Cairn">仓库 →</a><a href="https://github.com/oritera/Cairn">上游 →</a><a href="https://mp.weixin.qq.com/s/DlpEH7bVr0xi0VawPJs3XA">介绍文章 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail reveal" id="ncode" style="--c:#0a84ff">
-    <div class="head">
-      <p class="eyebrow">Project 09 · MIT</p>
-      <h2>Ncode</h2>
-      <p class="lead">授权渗透测试 agent：人机协同、强门禁、证据闭环。</p>
-    </div>
-    <div class="body">
-      <div class="abstract"><span class="glyph">N</span><small>上游仓库未提供截图</small></div>
-      <div>
-        <ul>
-          <li><strong>榜单成绩</strong>：TSecBench / XBOW / Cybench 六榜前列</li>
-          <li><strong>人机协同</strong>：强门禁设计，关键动作需要人工确认</li>
-          <li><strong>证据闭环</strong>：每一步结论都有可验证的证据支撑</li>
-        </ul>
-        <div class="tags"><span class="tag">MIT</span></div>
-        <div class="links"><a href="https://github.com/charles0756/Ncode">仓库 →</a><a href="https://github.com/N0b1e6/Ncode">上游 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail alt reveal" id="strike" style="--c:#ff2d55">
-    <div class="head">
-      <p class="eyebrow">Project 10 · AGPL-3.0</p>
-      <h2>StrikeAgent_AtkBrain-Flash</h2>
-      <p class="lead">由夜安团队研发的 AI Agent 渗透测试平台。</p>
-    </div>
-    <div class="body">
-      <div class="abstract"><span class="glyph">SA</span><small>上游仓库未提供截图</small></div>
-      <div>
-        <ul>
-          <li><strong>分形覆叠</strong>：自监督、自循环、自进化</li>
-          <li><strong>寻宝机制</strong>：首创的探索-发现闭环</li>
-          <li><strong>三段式上升结构</strong>：覆叠式能力演进</li>
-        </ul>
-        <div class="tags"><span class="tag">AGPL-3.0</span></div>
-        <div class="links"><a href="https://github.com/charles0756/StrikeAgent_AtkBrain-Flash">仓库 →</a><a href="https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash">上游 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail reveal" id="cipher" style="--c:#30d158">
-    <div class="head">
-      <p class="eyebrow">Project 11</p>
-      <h2>CipherBridge（密桥）</h2>
-      <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 —— 把加密流量「翻译」成明文，改完自动加密发回。</p>
-    </div>
-    <div class="body">
-      <div class="abstract"><span class="glyph">CB</span><small>上游仓库未提供截图</small></div>
-      <div>
-        <ul>
-          <li><strong>Burp 双向桥接</strong>：解密端(8083) → Burp(8080) → 加密端(8081)，抓包看明文、改包自动重新加密</li>
-          <li><strong>可视化配置</strong>：AES / DES / 3DES / SM4 / RSA 等加解密流程</li>
-          <li><strong>插件生成</strong>：自动生成可直接 mitmdump -s 加载的插件代码</li>
-          <li><strong>实用能力</strong>：编码识别（Base64 / Hex / JWT）、项目导入导出（.cbproj.zip）</li>
-          <li><strong>AI Agent</strong>：识别加解密、分析密钥、JS 逆向、绕过前端检测</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">mitmproxy</span><span class="tag">Burp</span></div>
-        <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ">介绍文章 →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ecosystem">
+  <!-- ==================== ECOSYSTEM ==================== -->
+  <section class="cat" id="ecosystem">
     <h2 class="section">生态关系</h2>
     <p class="section-sub">这批项目并非孤立，彼此有清晰的思想传承。</p>
     <div class="eco reveal">
@@ -453,22 +537,24 @@
           <div class="eco-node" style="--c:#af52de; margin-top:10px"><span class="dot"></span><span class="name">Gatyusha</span><span class="desc">借鉴黑板与 ARTEX 调度编排，聚焦业务推理验证</span></div>
         </div>
       </div>
-      <p style="margin-top:24px">另外四个属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>Full-Chain</strong>（全链路）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）。</p>
+      <p style="margin-top:24px">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>Full-Chain</strong>（全链路）、<strong>CipherBridge</strong>（加解密逆向）。</p>
     </div>
   </section>
 
-  <section id="archive">
+  <!-- ==================== ARCHIVE ==================== -->
+  <section class="cat" id="archive">
     <h2 class="section">存档约定</h2>
     <p class="section-sub">所有仓库遵循同一套规则。</p>
     <div class="facts">
       <div class="fact"><b>Fork 保留完整历史</b><span>上游提交历史、分支与版本 tag 全部保留</span></div>
-      <div class="fact"><b>每天 UTC 03:00 同步 tag</b><span>REST API 创建，不在 fork 中触发构建</span></div>
+      <div class="fact"><b>每天 UTC 03:00 同步</b><span>tag + Release 说明，REST API 创建</span></div>
       <div class="fact"><b>源码手动 Sync fork</b><span>取发布版源码：git checkout vX.Y.Z</span></div>
-      <div class="fact"><b>不启用上游构建</b><span>构建/发布 workflow 全部禁用，避免二进制产物</span></div>
+      <div class="fact"><b>不启用上游构建</b><span>构建/发布 workflow 全部禁用，附件为 0</span></div>
     </div>
   </section>
 
-  <section id="benchmark">
+  <!-- ==================== BENCHMARK ==================== -->
+  <section class="cat" id="benchmark">
     <h2 class="section">行业参考</h2>
     <p class="section-sub">offensive.agency 全球监测（2026-11-17 ~ 11-23）· 活跃部署 IP 占比</p>
     <div class="eco reveal">
@@ -488,23 +574,30 @@
   <footer>© 2026 charles0756 · Built with plain HTML</footer>
 </div>
 
+<a class="totop" id="totop" href="#top" aria-label="回到顶部">↑</a>
+
 <script>
   (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var els = document.querySelectorAll('.reveal');
     if (reduce || !('IntersectionObserver' in window)) {
       els.forEach(function (el) { el.classList.add('in'); });
-      return;
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
+
+    var top = document.getElementById('totop');
+    function onScroll() {
+      if (window.scrollY > 600) top.classList.add('show');
+      else top.classList.remove('show');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   })();
 </script>
 </body>
