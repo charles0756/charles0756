@@ -421,19 +421,21 @@
   <section class="detail reveal" id="cipher" style="--c:#30d158">
     <div class="head">
       <p class="eyebrow">Project 11</p>
-      <h2>CipherBridge</h2>
-      <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架。</p>
+      <h2>CipherBridge（密桥）</h2>
+      <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 —— 把加密流量「翻译」成明文，改完自动加密发回。</p>
     </div>
     <div class="body">
       <div class="abstract"><span class="glyph">CB</span><small>上游仓库未提供截图</small></div>
       <div>
         <ul>
-          <li><strong>可视化</strong>：把加解密流程做成可视化解密框架</li>
-          <li><strong>逆向分析</strong>：面向 APP / Web 的加解密逆向</li>
-          <li><strong>渗透辅助</strong>：为渗透测试人员提供解密能力</li>
+          <li><strong>Burp 双向桥接</strong>：解密端(8083) → Burp(8080) → 加密端(8081)，抓包看明文、改包自动重新加密</li>
+          <li><strong>可视化配置</strong>：AES / DES / 3DES / SM4 / RSA 等加解密流程</li>
+          <li><strong>插件生成</strong>：自动生成可直接 mitmdump -s 加载的插件代码</li>
+          <li><strong>实用能力</strong>：编码识别（Base64 / Hex / JWT）、项目导入导出（.cbproj.zip）</li>
+          <li><strong>AI Agent</strong>：识别加解密、分析密钥、JS 逆向、绕过前端检测</li>
         </ul>
-        <div class="tags"><span class="tag">Visualization</span><span class="tag">Reverse</span></div>
-        <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">mitmproxy</span><span class="tag">Burp</span></div>
+        <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ">介绍文章 →</a></div>
       </div>
     </div>
   </section>
