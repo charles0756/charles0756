@@ -52,6 +52,18 @@
   h1 { font-size: clamp(42px, 7.2vw, 76px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.04; margin: 0 0 20px; }
   .sub { color: var(--muted); font-size: clamp(17px, 2.2vw, 21px); max-width: 660px; margin: 0 auto 44px; }
 
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 0 0 44px; }
+  .btn-primary, .btn-ghost {
+    display: inline-block; padding: 12px 26px; border-radius: 100px;
+    font-size: 15px; font-weight: 550; text-decoration: none; line-height: 1.2;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { opacity: .88; }
+  .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { transform: translateY(-1px); }
+  .btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
   .timeline {
     max-width: 720px; margin: 0 auto; text-align: left;
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -200,6 +212,7 @@
       <a href="#tools">工具</a>
       <a href="#ecosystem">生态</a>
       <a href="#archive">存档</a>
+      <a href="https://github.com/charles0756" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </nav>
@@ -209,6 +222,11 @@
     <p class="eyebrow">AI Security Archive</p>
     <h1>charles0756</h1>
     <p class="sub">AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与发布版本，防止原仓库消失后无法追溯。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://github.com/charles0756" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      <a class="btn-ghost" href="#overview">浏览项目</a>
+    </div>
 
     <div class="timeline reveal" aria-label="各项目 tag 数量">
       <h2>版本 tag 数量</h2>
@@ -571,7 +589,7 @@
     <br>仅用于安全研究、学习与<strong>授权范围内</strong>的测试；禁止用于任何未授权的扫描、攻击或破坏行为。
   </div>
 
-  <footer>© 2026 charles0756 · Built with plain HTML</footer>
+  <footer>© 2026 charles0756 · <a href="https://github.com/charles0756" target="_blank" rel="noopener">github.com/charles0756 ↗</a> · Built with plain HTML</footer>
 </div>
 
 <a class="totop" id="totop" href="#top" aria-label="回到顶部">↑</a>
