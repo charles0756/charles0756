@@ -6,7 +6,7 @@ AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与�
 
 ## 存档项目
 
-`ARTEX` · `CyberStrikeAI` · `Full-Chain-Sentinel-System` · `Gatyusha` · `sapper-v2` · `Rabbit` · `pentagi` · `Cairn`
+`ARTEX` · `CyberStrikeAI` · `Full-Chain-Sentinel-System` · `Gatyusha` · `sapper-v2` · `Rabbit` · `pentagi` · `Cairn` · `Ncode` · `StrikeAgent` · `CipherBridge`
 
 ## 约定
 
