@@ -197,6 +197,7 @@
       <a href="#sapper" data-panel="sapper" style="--c:#ff3b30">sapper-v2</a>
       <a href="#ncode" data-panel="ncode" style="--c:#0a84ff">Ncode</a>
       <a href="#strike" data-panel="strike" style="--c:#ff2d55">StrikeAgent</a>
+      <a href="#cyberpenda" data-panel="cyberpenda" style="--c:#ffd60a">CyberPenda</a>
     </div>
     <div class="side-group">
       <h4>架构与引擎</h4>
@@ -208,6 +209,11 @@
       <h4>垂直工具</h4>
       <a href="#fcs" data-panel="fcs" style="--c:#ff9500">Full-Chain</a>
       <a href="#cipher" data-panel="cipher" style="--c:#30d158">CipherBridge</a>
+    </div>
+    <div class="side-group">
+      <h4>CTF 专项</h4>
+      <a href="#heimdall" data-panel="heimdall" style="--c:#ff9f0a">heimdall-agent</a>
+      <a href="#ipc" data-panel="ipc" style="--c:#ff375f">IPC_CTFAgent</a>
     </div>
     <div class="side-group">
       <h4>关于</h4>
@@ -413,6 +419,57 @@
       <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ">介绍文章 →</a></div>
     </section>
 
+    <!-- ===== CyberPenda ===== -->
+    <section class="panel" id="panel-cyberpenda" style="--c:#ffd60a">
+      <div class="panel-head">
+        <p class="eyebrow">自主渗透 Agent · MIT</p>
+        <h2>CyberPenda</h2>
+        <p class="lead">Go daemon + React dashboard + 多运行时（Codex / Claude Code / Pi / DSH）的渗透 Agent 平台。</p>
+      </div>
+      <div class="abstract"><span class="glyph">CP</span><small>上游仓库未提供截图</small></div>
+      <ul>
+        <li><strong>多运行时</strong>：Codex / Claude Code / Pi / DSH 可切换</li>
+        <li><strong>架构</strong>：Go daemon + React dashboard，作用域项目（scoped projects）+ Blackboard</li>
+        <li><strong>执行</strong>：沙箱运行（sandbox run），隔离任务环境</li>
+      </ul>
+      <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">MIT</span></div>
+      <div class="links"><a href="https://github.com/charles0756/CyberPenda">仓库 →</a><a href="https://github.com/n1majne3/CyberPenda">上游 →</a></div>
+    </section>
+
+    <!-- ===== heimdall-agent ===== -->
+    <section class="panel" id="panel-heimdall" style="--c:#ff9f0a">
+      <div class="panel-head">
+        <p class="eyebrow">CTF 专项 · MIT</p>
+        <h2>heimdall-agent</h2>
+        <p class="lead">面向授权 CTF 与安全实验室的自主 AI agent 框架。</p>
+      </div>
+      <div class="abstract"><span class="glyph">H</span><small>上游仓库未提供截图</small></div>
+      <ul>
+        <li><strong>定位</strong>：自主 AI agent 框架，面向授权 CTF 和安全实验室</li>
+        <li><strong>集成</strong>：提供镜像与在线安装验证（CI / images / verify-online-install）</li>
+        <li><strong>许可</strong>：MIT，可自由扩展</li>
+      </ul>
+      <div class="tags"><span class="tag">CTF</span><span class="tag">Agent Framework</span><span class="tag">MIT</span></div>
+      <div class="links"><a href="https://github.com/charles0756/heimdall-agent">仓库 →</a><a href="https://github.com/QiantangCredit/heimdall-agent">上游 →</a></div>
+    </section>
+
+    <!-- ===== IPC_CTFAgent ===== -->
+    <section class="panel" id="panel-ipc" style="--c:#ff375f">
+      <div class="panel-head">
+        <p class="eyebrow">CTF 专项 · AGPL-3.0</p>
+        <h2>IPC_CTFAgent</h2>
+        <p class="lead">IPC_Agent —— 目标是适配所有平台的 CTF Agent。</p>
+      </div>
+      <div class="abstract"><span class="glyph">IPC</span><small>上游仓库未提供截图</small></div>
+      <ul>
+        <li><strong>跨平台</strong>：目标适配所有平台的 Agent</li>
+        <li><strong>CTF 积累</strong>：已有比赛版本 tag（<code>competition/moectf2026</code>）</li>
+        <li><strong>许可</strong>：AGPL-3.0</li>
+      </ul>
+      <div class="tags"><span class="tag">CTF</span><span class="tag">Cross-platform</span><span class="tag">AGPL-3.0</span></div>
+      <div class="links"><a href="https://github.com/charles0756/IPC_CTFAgent">仓库 →</a><a href="https://github.com/PureStream108/IPC_CTFAgent">上游 →</a></div>
+    </section>
+
     <!-- ===== ecosystem ===== -->
     <section class="panel" id="panel-ecosystem">
       <div class="panel-head">
@@ -457,6 +514,9 @@
       <div class="tl-row" style="--c:#ff3b30; --w:18%"><span>sapper-v2</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
       <div class="tl-row" style="--c:#5856d6; --w:18%"><span>Rabbit</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
       <div class="tl-row" style="--c:#0a84ff; --w:2%"><span>Ncode</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
+      <div class="tl-row" style="--c:#ffd60a; --w:70%"><span>CyberPenda</span><div class="tl-track"><div class="tl-bar"></div></div><b>20</b></div>
+      <div class="tl-row" style="--c:#ff9f0a; --w:2%"><span>heimdall-agent</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
+      <div class="tl-row" style="--c:#ff375f; --w:18%"><span>IPC_CTFAgent</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
     </section>
 
     <!-- ===== benchmark ===== -->
