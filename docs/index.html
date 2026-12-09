@@ -98,7 +98,7 @@
   .panel-head { margin-bottom: 26px; }
   .panel-head .eyebrow { color: var(--c); }
   .panel h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.1; }
-  .repo-url { margin: 0 0 7px; font-size: 14px; line-height: 1.4; }
+  .repo-url { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; margin: 0 0 7px; font-size: 14px; line-height: 1.4; }
   .repo-url a {
     color: var(--muted); text-decoration: none;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -112,7 +112,6 @@
   .repo-url a:hover { color: var(--accent); border-color: var(--accent); }
   .repo-label { flex-shrink: 0; white-space: nowrap; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; color: var(--muted); opacity: .75; }
   .repo-url a:hover .repo-label { color: var(--accent); opacity: 1; }
-  .repo-url a::before { content: "⌥"; font-size: 12px; opacity: .5; }
 
   .panel .lead { color: var(--muted); font-size: 18px; margin: 0; }
   .repo-url + .lead { margin-top: 7px; }
@@ -139,9 +138,6 @@
 
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .tag { font-size: 13px; font-weight: 500; color: var(--muted); background: var(--tag-bg); border: 1px solid var(--border); padding: 4px 11px; border-radius: 100px; }
-  .links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .links a { font-size: 15px; font-weight: 550; text-decoration: none; padding: 6px 0; display: inline-block; }
-  .links a:hover { text-decoration: underline; }
 
   .mini-title { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }
   .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 24px; }
@@ -288,7 +284,6 @@
         <li><strong>行业数据</strong>：全球活跃部署第一（73.6%）</li>
       </ul>
       <div class="tags"><span class="tag">Go</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">AGPL-3.0</span></div>
-      <div class="links"><a href="https://github.com/charles0756/ARTEX">仓库 →</a><a href="https://github.com/RuoJi6/ARTEX">上游 →</a></div>
     </section>
 
     <!-- ===== CyberStrikeAI ===== -->
@@ -308,7 +303,6 @@
         <li><strong>行业数据</strong>：全球活跃部署第二（19.9%）</li>
       </ul>
       <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">Semi Design</span><span class="tag">Apache-2.0</span></div>
-      <div class="links"><a href="https://github.com/charles0756/CyberStrikeAI">仓库 →</a><a href="https://github.com/Sycun/CyberStrikeAI">上游 →</a></div>
     </section>
 
     <!-- ===== pentagi ===== -->
@@ -327,7 +321,6 @@
         <li><strong>社区活跃</strong>：Discord + Telegram，文档最完整（README 4000+ 行）</li>
       </ul>
       <div class="tags"><span class="tag">Go</span><span class="tag">MIT</span><span class="tag">Docker</span></div>
-      <div class="links"><a href="https://github.com/charles0756/pentagi">仓库 →</a><a href="https://github.com/vxcontrol/pentagi">上游 →</a></div>
     </section>
 
     <!-- ===== sapper-v2 ===== -->
@@ -346,7 +339,6 @@
         <li><strong>算力效率</strong>：1B tokens 完成比赛，仅为亚军 4.5B 的四分之一；同样 85 个 flag 但快 25 秒</li>
       </ul>
       <div class="tags"><span class="tag">Python</span><span class="tag">Shell</span><span class="tag">MIT</span></div>
-      <div class="links"><a href="https://github.com/charles0756/sapper-v2">仓库 →</a><a href="https://github.com/N1nEmAn/sapper-v2">上游 →</a></div>
     </section>
 
     <!-- ===== Ncode ===== -->
@@ -365,7 +357,6 @@
         <li><strong>证据闭环</strong>：每一步结论都有可验证的证据支撑</li>
       </ul>
       <div class="tags"><span class="tag">MIT</span></div>
-      <div class="links"><a href="https://github.com/charles0756/Ncode">仓库 →</a><a href="https://github.com/N0b1e6/Ncode">上游 →</a></div>
     </section>
 
     <!-- ===== StrikeAgent ===== -->
@@ -384,7 +375,6 @@
         <li><strong>三段式上升结构</strong>：覆叠式能力演进</li>
       </ul>
       <div class="tags"><span class="tag">AGPL-3.0</span></div>
-      <div class="links"><a href="https://github.com/charles0756/StrikeAgent_AtkBrain-Flash">仓库 →</a><a href="https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash">上游 →</a></div>
     </section>
 
     <!-- ===== Cairn ===== -->
@@ -394,6 +384,7 @@
         <h2>Cairn</h2>
         <p class="repo-url"><a href="https://github.com/oritera/Cairn" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/oritera/Cairn</a></p>
         <p class="repo-url"><a href="https://github.com/charles0756/Cairn" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/Cairn</a></p>
+        <p class="repo-url"><a href="https://mp.weixin.qq.com/s/DlpEH7bVr0xi0VawPJs3XA" target="_blank" rel="noopener">介绍文章 ↗</a></p>
         <p class="lead">通用问题求解引擎，「不止 AI 渗透测试」，面向通用状态空间搜索。</p>
       </div>
       <figure class="shot"><img src="img/cairn-runtime.jpg" alt="Cairn 运行时" loading="lazy"></figure>
@@ -404,7 +395,6 @@
         <li><strong>影响力</strong>：ARTEX、Rabbit、Gatyusha 等项目的思想源头</li>
       </ul>
       <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span></div>
-      <div class="links"><a href="https://github.com/charles0756/Cairn">仓库 →</a><a href="https://github.com/oritera/Cairn">上游 →</a><a href="https://mp.weixin.qq.com/s/DlpEH7bVr0xi0VawPJs3XA">介绍文章 →</a></div>
     </section>
 
     <!-- ===== Rabbit ===== -->
@@ -414,6 +404,7 @@
         <h2>Rabbit（Cairn-Y）</h2>
         <p class="repo-url"><a href="https://github.com/Rabbit0007/Rabbit" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/Rabbit0007/Rabbit</a></p>
         <p class="repo-url"><a href="https://github.com/charles0756/Rabbit" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/Rabbit</a></p>
+        <p class="repo-url"><a href="https://mp.weixin.qq.com/s/uBb5W_V_I5niUG2o4SaESA" target="_blank" rel="noopener">介绍文章 ↗</a></p>
         <p class="lead">基于 Cairn 架构改进的 AI 自动化渗透引擎。</p>
       </div>
       <figure class="shot"><img src="img/rabbit-dashboard-2026.jpg" alt="Rabbit 仪表盘" loading="lazy"></figure>
@@ -424,7 +415,6 @@
         <li><strong>极简工程</strong>：基于 PI 库的 Agent Loop，单题成本从数千元降到几十元</li>
       </ul>
       <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span><span class="tag">PI Harness</span></div>
-      <div class="links"><a href="https://github.com/charles0756/Rabbit">仓库 →</a><a href="https://github.com/Rabbit0007/Rabbit">上游 →</a><a href="https://mp.weixin.qq.com/s/uBb5W_V_I5niUG2o4SaESA">介绍文章 →</a></div>
     </section>
 
     <!-- ===== Gatyusha ===== -->
@@ -434,6 +424,7 @@
         <h2>Gatyusha（喀秋莎）</h2>
         <p class="repo-url"><a href="https://github.com/moyunseclab/Gatyusha" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/moyunseclab/Gatyusha</a></p>
         <p class="repo-url"><a href="https://github.com/charles0756/Gatyusha" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/Gatyusha</a></p>
+        <p class="repo-url"><a href="https://mp.weixin.qq.com/s/Nzh2Oj0VZhBkqJXZsH_AeA" target="_blank" rel="noopener">介绍文章 ↗</a><a href="https://gatyusha.vackbot.com/" target="_blank" rel="noopener">官网 ↗</a></p>
         <p class="lead">面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。</p>
       </div>
       <div class="abstract"><span class="glyph">G</span><small>上游仓库未提供截图</small></div>
@@ -445,7 +436,6 @@
         <li><strong>成绩</strong>：TCH1 第二、TCH3 第六、tsecbench v1 8 月 rank 1</li>
       </ul>
       <div class="tags"><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span><span class="tag">Self-hosted</span></div>
-      <div class="links"><a href="https://github.com/charles0756/Gatyusha">仓库 →</a><a href="https://github.com/moyunseclab/Gatyusha">上游 →</a><a href="https://mp.weixin.qq.com/s/Nzh2Oj0VZhBkqJXZsH_AeA">介绍文章 →</a><a href="https://gatyusha.vackbot.com/">官网 →</a></div>
     </section>
 
     <!-- ===== Full-Chain ===== -->
@@ -464,7 +454,6 @@
         <li><strong>适用场景</strong>：安全服务交付、批量资产排查</li>
       </ul>
       <div class="tags"><span class="tag">TypeScript</span><span class="tag">MIT</span></div>
-      <div class="links"><a href="https://github.com/charles0756/Full-Chain-Sentinel-System">仓库 →</a><a href="https://github.com/zgsfsec/Full-Chain-Sentinel-System">上游 →</a></div>
     </section>
 
     <!-- ===== CipherBridge ===== -->
@@ -474,6 +463,7 @@
         <h2>CipherBridge（密桥）</h2>
         <p class="repo-url"><a href="https://github.com/CuriousLearnerDev/CipherBridge" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/CuriousLearnerDev/CipherBridge</a></p>
         <p class="repo-url"><a href="https://github.com/charles0756/CipherBridge" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/CipherBridge</a></p>
+        <p class="repo-url"><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ" target="_blank" rel="noopener">介绍文章 ↗</a></p>
         <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 —— 把加密流量「翻译」成明文，改完自动加密发回。</p>
       </div>
       <div class="abstract"><span class="glyph">CB</span><small>上游仓库未提供截图</small></div>
@@ -485,7 +475,6 @@
         <li><strong>AI Agent</strong>：识别加解密、分析密钥、JS 逆向、绕过前端检测</li>
       </ul>
       <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">mitmproxy</span><span class="tag">Burp</span></div>
-      <div class="links"><a href="https://github.com/charles0756/CipherBridge">仓库 →</a><a href="https://github.com/CuriousLearnerDev/CipherBridge">上游 →</a><a href="https://mp.weixin.qq.com/s/RV15WcJzdRAuR5P4i1yDXQ">介绍文章 →</a></div>
     </section>
 
     <!-- ===== CyberPenda ===== -->
@@ -504,7 +493,6 @@
         <li><strong>执行</strong>：沙箱运行（sandbox run），隔离任务环境</li>
       </ul>
       <div class="tags"><span class="tag">Go</span><span class="tag">React</span><span class="tag">MIT</span></div>
-      <div class="links"><a href="https://github.com/charles0756/CyberPenda">仓库 →</a><a href="https://github.com/n1majne3/CyberPenda">上游 →</a></div>
     </section>
 
     <!-- ===== heimdall-agent ===== -->
@@ -523,7 +511,6 @@
         <li><strong>许可</strong>：MIT，可自由扩展</li>
       </ul>
       <div class="tags"><span class="tag">CTF</span><span class="tag">Agent Framework</span><span class="tag">MIT</span></div>
-      <div class="links"><a href="https://github.com/charles0756/heimdall-agent">仓库 →</a><a href="https://github.com/QiantangCredit/heimdall-agent">上游 →</a></div>
     </section>
 
     <!-- ===== IPC_CTFAgent ===== -->
@@ -542,7 +529,6 @@
         <li><strong>许可</strong>：AGPL-3.0</li>
       </ul>
       <div class="tags"><span class="tag">CTF</span><span class="tag">Cross-platform</span><span class="tag">AGPL-3.0</span></div>
-      <div class="links"><a href="https://github.com/charles0756/IPC_CTFAgent">仓库 →</a><a href="https://github.com/PureStream108/IPC_CTFAgent">上游 →</a></div>
     </section>
 
     <!-- ===== ecosystem ===== -->
