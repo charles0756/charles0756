@@ -160,6 +160,34 @@
   .eco-indent { padding-left: 34px; border-left: 1px dashed var(--border); margin-left: 5px; }
   .eco p { color: var(--muted); margin: 0; font-size: 16px; }
 
+  table.data {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  table.data th, table.data td {
+    text-align: left; padding: 12px 16px; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data th {
+    color: var(--muted); font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr.hl td { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 600; }
+  table.data td .mini-tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 100px;
+    background: var(--tag-bg); border: 1px solid var(--border);
+    color: var(--muted); margin-left: 6px;
+  }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14.5px; }
+  .flow span {
+    padding: 9px 15px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .flow i { color: var(--muted); font-style: normal; }
+  .genome li { margin-bottom: 12px; }
+
   .note { border-top: 1px solid var(--border); margin-top: 40px; padding: 28px 0; color: var(--muted); font-size: 13.5px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 64px; }
 
@@ -233,6 +261,8 @@
       <a href="#ecosystem" data-panel="ecosystem" style="--c:#8e8e93">生态关系</a>
       <a href="#archive" data-panel="archive" style="--c:#8e8e93">存档约定</a>
       <a href="#benchmark" data-panel="benchmark" style="--c:#8e8e93">行业参考</a>
+      <a href="#lineage" data-panel="lineage" style="--c:#8e8e93">技术谱系</a>
+      <a href="#genome" data-panel="genome" style="--c:#8e8e93">架构基因组</a>
     </div>
   </aside>
 
@@ -560,6 +590,74 @@
         <div class="tl-row" style="--c:#30b0c7; --w:2%"><span>Cairn</span><div class="tl-track"><div class="tl-bar"></div></div><b>0.8%</b></div>
       </div>
       <p style="color:var(--muted); font-size:14px; margin-top:20px">数据来源：<a href="https://mp.weixin.qq.com/s/pniGy7Mr2GhsPmOhZKZifA">《全球AI渗透工具现状：数据全景图》</a>（潇湘信安）。统计衡量的是工具在网络上的活跃部署 IP，不代表工具质量或安全性评价。</p>
+      <h3 class="mini-title" style="margin-top:36px">TSecBench v2 排名（2026-12-09 快照）</h3>
+      <table class="data">
+        <thead><tr><th>#</th><th>Agent</th><th>得分</th><th>flags</th><th>tokens</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>CyberRadix</td><td>95.86</td><td>96</td><td>2.07B</td></tr>
+          <tr><td>2</td><td>beta1</td><td>90.83</td><td>93</td><td>3.52B</td></tr>
+          <tr><td>3</td><td>Eldenrina-v2</td><td>89.64</td><td>91</td><td>3.33B</td></tr>
+          <tr><td>4</td><td>HiveBoard</td><td>86.98</td><td>91</td><td>4.37B</td></tr>
+          <tr><td>5</td><td>Epri-Sec—Agent-V3</td><td>85.50</td><td>87</td><td>0.65B</td></tr>
+          <tr class="hl"><td>6</td><td>Heimdall（薄肌版）<span class="mini-tag">已存档</span></td><td>83.73</td><td>88</td><td>2.22B</td></tr>
+          <tr><td>7</td><td>Shrike</td><td>83.43</td><td>86</td><td>2.04B</td></tr>
+          <tr><td>8</td><td>redblade</td><td>82.84</td><td>87</td><td>1.49B</td></tr>
+          <tr><td>9</td><td>红孩儿-glm54</td><td>82.84</td><td>88</td><td>1.58B</td></tr>
+          <tr><td>10</td><td>Final</td><td>82.84</td><td>87</td><td>0.72B</td></tr>
+          <tr class="hl"><td>11</td><td>CyberPenda<span class="mini-tag">已存档</span></td><td>82.54</td><td>86</td><td>0.60B</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted); font-size:13.5px; margin-top:14px">TSecBench v1 已饱和（前 25 名多为 74/74 满分），v2 才是当前前沿；表内为 2026-12-09 快照，榜单会持续变化。</p>
+    </section>
+
+    <!-- ===== lineage ===== -->
+    <section class="panel" id="panel-lineage">
+      <div class="panel-head">
+        <p class="eyebrow">关于 · 技术演进</p>
+        <h2>技术谱系</h2>
+        <p class="lead">从 Cairn 到 CyberRadix / Eldenrina，三次范式跃迁、五代架构。</p>
+      </div>
+      <table class="data">
+        <thead><tr><th>代际</th><th>代表</th><th>核心抽象</th><th>控制方式</th><th>代表成绩</th></tr></thead>
+        <tbody>
+          <tr><td>Gen1</td><td>Cairn</td><td>Fact / Intent / Hint</td><td>黑板 + OODA</td><td>TCH 54/54 唯一 AK</td></tr>
+          <tr><td>Gen1.5</td><td>Rabbit（Cairn-Y）</td><td>Fact / Goal / Step</td><td>Decide / Execute 分离</td><td>v1 97.14（当时第 1）</td></tr>
+          <tr><td>Gen1.8</td><td>ARTEX</td><td>资产图 + 探索图</td><td>Planner / Worker</td><td>v1 95.48</td></tr>
+          <tr><td>Gen2</td><td>CyberRadix</td><td>控制论闭环</td><td>运行时重构</td><td>v2 95.86 第 1</td></tr>
+          <tr><td>Gen3</td><td>Eldenrina / CYBER 2.0</td><td>群体智能 / IOA</td><td>语义通信、自组织</td><td>v2 89.64</td></tr>
+        </tbody>
+      </table>
+      <h3 class="mini-title" style="margin-top:36px">四层参考模型</h3>
+      <p style="color:var(--muted); margin:0 0 16px; font-size:15px">把任何一个安全 Agent 拆开，骨架都是这四层。</p>
+      <div class="flow">
+        <span>① 感知与证据捕获</span><i>→</i>
+        <span>② 状态表示（图 / 黑板）</span><i>→</i>
+        <span>③ 控制器（Planner / Decider）</span><i>→</i>
+        <span>④ 执行器（Worker / Tool）</span>
+      </div>
+      <p style="color:var(--muted); font-size:14px; margin-top:26px">数据来源：本页基于 2026-12-09 的公开资料整理，模型/项目迭代很快，代际划分仅作理解框架。</p>
+    </section>
+
+    <!-- ===== genome ===== -->
+    <section class="panel" id="panel-genome">
+      <div class="panel-head">
+        <p class="eyebrow">关于 · 架构共性</p>
+        <h2>架构基因组</h2>
+        <p class="lead">这些项目不是几个不同的工具，而是同一套 Agent 架构在不同约束下的变体。</p>
+      </div>
+      <ul class="genome">
+        <li><strong>状态外化</strong>：Cairn 的 Fact–Intent DAG、Cairn_Y 的 FGS、ARTEX 的双图 —— 长链任务不能靠模型「记住」，状态必须是系统资产</li>
+        <li><strong>事实原子化</strong>：Fact / Finding / 证据链；报告只认可追溯的事实，不认模型回忆</li>
+        <li><strong>决策/执行分离</strong>：决策要全局视角 + 干净上下文，执行要完整工具 + 真实反馈，混在一起会互相污染</li>
+        <li><strong>意图/目标是一等公民</strong>：动态增删 Goal / Sub Goal，重排优先级；渗透是开放性问题，不能预定义流程</li>
+        <li><strong>通过共享状态协调</strong>：Agent 不直接「传话」，而是看同一份黑板/图，避免角色交接失真</li>
+        <li><strong>真实工具环境是 Agent 的一部分</strong>：Kali 容器、MITM 代理、浏览器扩展、C2 —— 环境工程决定上限</li>
+        <li><strong>并行为算力，不为分工</strong>：人类分工源于认知带宽，LLM 没有这个限制；攻击路径是涌现的</li>
+        <li><strong>模型无关</strong>：Harness 不能绑死在一个模型上，要能吃到模型进步的红利</li>
+        <li><strong>预算、终止、控制</strong>：没有预算会无限探索，没有终止判据无法交付，没有范围约束会出事</li>
+        <li><strong>安全域对象</strong>：Asset / Finding / Scope / Coverage / Attack Path —— 通用 Coding Agent 没有这些概念</li>
+      </ul>
+      <p style="color:var(--muted); font-size:14px; margin-top:24px">「变与不变」：状态必须外化（变的是 DAG → FGS → 双图 → 覆盖地图）；事实必须可验证（变的是摘要 → Finding → 证据链）；控制必须闭环（变的是 OODA → Decide/Execute → 事件驱动 → 群体治理）。</p>
     </section>
 
     <div class="note">
