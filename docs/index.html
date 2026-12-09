@@ -98,6 +98,19 @@
   .panel-head { margin-bottom: 26px; }
   .panel-head .eyebrow { color: var(--c); }
   .panel h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.1; }
+  .repo-url { margin: 0 0 14px; font-size: 14px; line-height: 1.4; }
+  .repo-url a {
+    color: var(--muted); text-decoration: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px; letter-spacing: -0.01em;
+    word-break: break-all;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 8px;
+    background: var(--tag-bg); border: 1px solid var(--border);
+  }
+  .repo-url a:hover { color: var(--accent); border-color: var(--accent); }
+  .repo-url a::before { content: "⌥"; font-size: 12px; opacity: .5; }
+
   .panel .lead { color: var(--muted); font-size: 18px; margin: 0; }
 
   .shot {
@@ -229,6 +242,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · AGPL-3.0</p>
         <h2>ARTEX</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/ARTEX" target="_blank" rel="noopener">github.com/charles0756/ARTEX</a></p>
         <p class="lead">RuoJi6 持续维护的开源 AI 自主渗透测试系统，Go 后端 + Next.js 前端 + PostgreSQL，继承原版完整提交历史。</p>
       </div>
       <figure class="shot"><img src="img/artex-dashboard.jpg" alt="ARTEX 仪表盘" loading="lazy"></figure>
@@ -247,6 +261,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · Apache-2.0</p>
         <h2>CyberStrikeAI</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/CyberStrikeAI" target="_blank" rel="noopener">github.com/charles0756/CyberStrikeAI</a></p>
         <p class="lead">AI 驱动的安全 agent 工作台，Sycun 接手的社区延续版。</p>
       </div>
       <figure class="shot"><img src="img/csai-dashboard.jpg" alt="CyberStrikeAI 仪表盘" loading="lazy"></figure>
@@ -265,6 +280,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · MIT</p>
         <h2>pentagi</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/pentagi" target="_blank" rel="noopener">github.com/charles0756/pentagi</a></p>
         <p class="lead">PentAGI —— 全自主 AI Agent 渗透测试系统，可执行复杂渗透任务。</p>
       </div>
       <figure class="shot"><img src="img/pentagi-banner.jpg" alt="PentAGI" loading="lazy"></figure>
@@ -282,6 +298,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · MIT</p>
         <h2>sapper-v2</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/sapper-v2" target="_blank" rel="noopener">github.com/charles0756/sapper-v2</a></p>
         <p class="lead">N1nEmAn / 未知聚变实验室打造的多智能体自主渗透测试军团。</p>
       </div>
       <div class="abstract"><span class="glyph">S2</span><small>上游仓库未提供截图</small></div>
@@ -299,6 +316,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · MIT</p>
         <h2>Ncode</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/Ncode" target="_blank" rel="noopener">github.com/charles0756/Ncode</a></p>
         <p class="lead">授权渗透测试 agent：人机协同、强门禁、证据闭环。</p>
       </div>
       <div class="abstract"><span class="glyph">N</span><small>上游仓库未提供截图</small></div>
@@ -316,6 +334,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · AGPL-3.0</p>
         <h2>StrikeAgent_AtkBrain-Flash</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/StrikeAgent_AtkBrain-Flash" target="_blank" rel="noopener">github.com/charles0756/StrikeAgent_AtkBrain-Flash</a></p>
         <p class="lead">由夜安团队研发的 AI Agent 渗透测试平台。</p>
       </div>
       <div class="abstract"><span class="glyph">SA</span><small>上游仓库未提供截图</small></div>
@@ -333,6 +352,7 @@
       <div class="panel-head">
         <p class="eyebrow">架构与引擎 · AGPL-3.0</p>
         <h2>Cairn</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/Cairn" target="_blank" rel="noopener">github.com/charles0756/Cairn</a></p>
         <p class="lead">通用问题求解引擎，「不止 AI 渗透测试」，面向通用状态空间搜索。</p>
       </div>
       <figure class="shot"><img src="img/cairn-runtime.jpg" alt="Cairn 运行时" loading="lazy"></figure>
@@ -351,6 +371,7 @@
       <div class="panel-head">
         <p class="eyebrow">架构与引擎 · AGPL-3.0</p>
         <h2>Rabbit（Cairn-Y）</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/Rabbit" target="_blank" rel="noopener">github.com/charles0756/Rabbit</a></p>
         <p class="lead">基于 Cairn 架构改进的 AI 自动化渗透引擎。</p>
       </div>
       <figure class="shot"><img src="img/rabbit-dashboard-2026.jpg" alt="Rabbit 仪表盘" loading="lazy"></figure>
@@ -369,6 +390,7 @@
       <div class="panel-head">
         <p class="eyebrow">架构与引擎 · AGPL-3.0</p>
         <h2>Gatyusha（喀秋莎）</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/Gatyusha" target="_blank" rel="noopener">github.com/charles0756/Gatyusha</a></p>
         <p class="lead">面向复杂业务系统的安全推理验证系统：从研究目标出发，随证据调整探索，将验证过程沉淀为可复核的结论。</p>
       </div>
       <div class="abstract"><span class="glyph">G</span><small>上游仓库未提供截图</small></div>
@@ -388,6 +410,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · MIT</p>
         <h2>Full-Chain-Sentinel-System</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/Full-Chain-Sentinel-System" target="_blank" rel="noopener">github.com/charles0756/Full-Chain-Sentinel-System</a></p>
         <p class="lead">一体化网络安全 Agent，用于安全服务交付自动化辅助。</p>
       </div>
       <figure class="shot"><img src="img/fcs-dashboard.jpg" alt="全链哨兵仪表盘" loading="lazy"></figure>
@@ -405,6 +428,7 @@
       <div class="panel-head">
         <p class="eyebrow">垂直工具 · 可视化解密</p>
         <h2>CipherBridge（密桥）</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/CipherBridge" target="_blank" rel="noopener">github.com/charles0756/CipherBridge</a></p>
         <p class="lead">面向 APP/Web 加解密逆向分析、渗透测试人员的可视化解密框架 —— 把加密流量「翻译」成明文，改完自动加密发回。</p>
       </div>
       <div class="abstract"><span class="glyph">CB</span><small>上游仓库未提供截图</small></div>
@@ -424,6 +448,7 @@
       <div class="panel-head">
         <p class="eyebrow">自主渗透 Agent · MIT</p>
         <h2>CyberPenda</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/CyberPenda" target="_blank" rel="noopener">github.com/charles0756/CyberPenda</a></p>
         <p class="lead">Go daemon + React dashboard + 多运行时（Codex / Claude Code / Pi / DSH）的渗透 Agent 平台。</p>
       </div>
       <div class="abstract"><span class="glyph">CP</span><small>上游仓库未提供截图</small></div>
@@ -441,6 +466,7 @@
       <div class="panel-head">
         <p class="eyebrow">CTF 专项 · MIT</p>
         <h2>heimdall-agent</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/heimdall-agent" target="_blank" rel="noopener">github.com/charles0756/heimdall-agent</a></p>
         <p class="lead">面向授权 CTF 与安全实验室的自主 AI agent 框架。</p>
       </div>
       <div class="abstract"><span class="glyph">H</span><small>上游仓库未提供截图</small></div>
@@ -458,6 +484,7 @@
       <div class="panel-head">
         <p class="eyebrow">CTF 专项 · AGPL-3.0</p>
         <h2>IPC_CTFAgent</h2>
+        <p class="repo-url"><a href="https://github.com/charles0756/IPC_CTFAgent" target="_blank" rel="noopener">github.com/charles0756/IPC_CTFAgent</a></p>
         <p class="lead">IPC_Agent —— 目标是适配所有平台的 CTF Agent。</p>
       </div>
       <div class="abstract"><span class="glyph">IPC</span><small>上游仓库未提供截图</small></div>
