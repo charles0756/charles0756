@@ -2,11 +2,11 @@
 
 AI 安全工具存档与研究 —— fork 上游项目以保留完整历史与发布版本，防止原仓库消失后无法追溯。
 
-> 🌐 **[在线主页 / Live site](https://charles0756.github.io/charles0756/)** — 15 个项目一览（4 个分类，含截图、架构、Benchmark 成绩）
+> 🌐 **[在线主页 / Live site](https://charles0756.github.io/charles0756/)** — 16 个项目一览（4 个分类，含截图、架构、Benchmark 成绩）
 
 ## 存档项目
 
-`ARTEX` · `CyberStrikeAI` · `pentagi` · `sapper-v2` · `Ncode` · `StrikeAgent` · `CyberPenda` · `Cairn` · `Rabbit` · `Gatyusha` · `Full-Chain-Sentinel-System` · `CipherBridge` · `ScopeSentry` · `heimdall-agent` · `IPC_CTFAgent`
+`ARTEX` · `CyberStrikeAI` · `pentagi` · `sapper-v2` · `Ncode` · `StrikeAgent` · `CyberPenda` · `Cairn` · `aide` · `Rabbit` · `Gatyusha` · `Full-Chain-Sentinel-System` · `CipherBridge` · `ScopeSentry` · `heimdall-agent` · `IPC_CTFAgent`
 
 ## 约定
 

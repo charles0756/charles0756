@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>charles0756 · AI Security Archive</title>
-<meta name="description" content="AI 安全工具存档与研究：15 个开源项目的完整历史、截图与版本，按定位分类。">
+<meta name="description" content="AI 安全工具存档与研究：16 个开源项目的完整历史、截图与版本，按定位分类。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
@@ -264,6 +264,7 @@
       <a href="#cairn" data-panel="cairn" style="--c:#30b0c7">Cairn</a>
       <a href="#rabbit" data-panel="rabbit" style="--c:#5856d6">Rabbit（Cairn-Y）</a>
       <a href="#gatyusha" data-panel="gatyusha" style="--c:#af52de">Gatyusha</a>
+      <a href="#aide" data-panel="aide" style="--c:#64d2ff">aide</a>
     </div>
     <div class="side-group">
       <h4>垂直工具</h4>
@@ -457,6 +458,25 @@
       <div class="tags"><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span><span class="tag">Self-hosted</span></div>
     </section>
 
+    <!-- ===== aide ===== -->
+    <section class="panel" id="panel-aide" style="--c:#64d2ff">
+      <div class="panel-head">
+        <p class="eyebrow">架构与引擎 · AGPL-3.0</p>
+        <h2>aide</h2>
+        <p class="repo-url"><a href="https://github.com/oritera/aide" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/oritera/aide</a></p>
+        <p class="repo-url"><a href="https://github.com/charles0756/aide" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/aide</a></p>
+        <p class="lead">通用 Agent Runtime：把执行内核与领域场景解耦，通过 profiles/&lt;domain&gt; overlay 装配成渗透/CTF Agent。</p>
+      </div>
+      <div class="abstract"><span class="glyph">A</span><small>上游仓库未提供截图</small></div>
+      <ul>
+        <li><strong>通用内核</strong>：声明式执行图（APG）、多执行器调度、持久化工具运行时（MTP）</li>
+        <li><strong>场景装配</strong>：Workspace / Session / HITL / Channel 编排；profiles/&lt;domain&gt; overlay，不把领域逻辑写死</li>
+        <li><strong>战绩</strong>：TCH2 线上第 7（50/54 解题率）；上一届方案 tinyctfer，这届与 Cairn 分成两条路线</li>
+        <li><strong>生态</strong>：与 Cairn 同源，和 chainreactors 的 cyber-harness / ioa 同属一条脉络</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span><span class="tag">Agent Runtime</span><span class="tag">APG</span><span class="tag">MTP</span></div>
+    </section>
+
     <!-- ===== Full-Chain ===== -->
     <section class="panel" id="panel-fcs" style="--c:#ff9500">
       <div class="panel-head">
@@ -587,7 +607,9 @@
           <div class="eco-node" style="--c:#5856d6; margin-top:10px"><span class="dot"></span><span class="name">Rabbit（Cairn-Y）</span><span class="desc">Cairn 作者改进版：FGS 图 + Decide/Execute</span></div>
           <div class="eco-node" style="--c:#af52de; margin-top:10px"><span class="dot"></span><span class="name">Gatyusha</span><span class="desc">借鉴黑板与 ARTEX 调度编排，聚焦业务推理验证</span></div>
         </div>
+        <div class="eco-node" style="--c:#64d2ff; margin-top:10px"><span class="dot"></span><span class="name">aide</span><span class="desc">通用 Agent Runtime + profile overlay，与 Cairn 同源于 tinyctfer</span></div>
       </div>
+      <p style="color:var(--muted); margin:0 0 16px">aide 是同一生态的另一条路线：不绑定 Cairn 黑板，走通用 Agent Runtime + profile overlay，TCH2 线上第 7。</p>
       <p style="color:var(--muted)">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>CyberPenda</strong>（多运行时平台）、<strong>Full-Chain</strong>（全链路）。垂直工具覆盖扫描与流量分析：<strong>ScopeSentry</strong>（分布式资产测绘，作者 Autumn-27 也是 ARTEX 原版作者）、<strong>CipherBridge</strong>（加解密逆向）；CTF 专项的 <strong>heimdall-agent</strong> 与 <strong>IPC_CTFAgent</strong> 则覆盖竞赛场景。</p>
     </section>
 
@@ -620,6 +642,7 @@
       <div class="tl-row" style="--c:#ff375f; --w:14%"><span>IPC_CTFAgent</span><div class="tl-track"><div class="tl-bar"></div></div><b>1</b></div>
       <div class="tl-row" style="--c:#0a84ff; --w:2%"><span>Ncode</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
       <div class="tl-row" style="--c:#ff9f0a; --w:2%"><span>heimdall-agent</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
+      <div class="tl-row" style="--c:#64d2ff; --w:2%"><span>aide</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
       <p style="color:var(--muted); font-size:13px; margin-top:14px">条形按数量的对数比例绘制，便于同时看清 159 与 1 的差距；右侧数字为各仓库当前 tag 总数。</p>
     </section>
 
