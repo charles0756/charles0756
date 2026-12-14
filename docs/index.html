@@ -167,6 +167,9 @@
     box-shadow: var(--shadow);
   }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lb-sub { color: var(--muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+  .lb-model { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+  .lb-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   table.data th, table.data td {
     text-align: left; padding: 12px 16px; font-size: 14px;
     border-bottom: 1px solid var(--border);
@@ -175,12 +178,15 @@
     color: var(--muted); font-weight: 600; font-size: 11.5px;
     text-transform: uppercase; letter-spacing: .05em;
   }
+  table.data.tsbench { table-layout: fixed; min-width: 760px; }
+  table.data.tsbench th { text-transform: none; letter-spacing: .02em; white-space: nowrap; }
+  .tsbench td strong, .tsbench .lb-model { overflow-wrap: anywhere; }
   table.data tr:last-child td { border-bottom: none; }
   table.data tr.hl td { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 600; }
   table.data td .mini-tag {
     font-size: 11px; padding: 2px 8px; border-radius: 100px;
     background: var(--tag-bg); border: 1px solid var(--border);
-    color: var(--muted); margin-left: 6px;
+    color: var(--muted); margin-left: 6px; white-space: nowrap;
   }
   .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14.5px; }
   .flow span {
@@ -623,31 +629,39 @@
       </div>
       <p style="color:var(--muted); font-size:14px; margin-top:20px">数据来源：<a href="https://mp.weixin.qq.com/s/pniGy7Mr2GhsPmOhZKZifA">《全球AI渗透工具现状：数据全景图》</a>（潇湘信安）。统计衡量的是工具在网络上的活跃部署 IP，不代表工具质量或安全性评价。</p>
       <h3 class="mini-title" id="tsbench-v2" style="margin-top:36px">TSecBench v2 前 20（2026-12-14 快照）</h3>
-      <p style="color:var(--muted); font-size:13.5px; margin:0 0 14px">数据源：TSecBench 官方 API（set <code>bs-6c730ae2487f</code>）· 快照时间：2026-12-14 14:51（UTC+8）· 共 96 个 Agent 记录，本表取前 20 · 得分按满分 100 归一，单次最多 96 个 flags · 每个 Agent 取最佳 run。</p>
+      <p style="color:var(--muted); font-size:13.5px; margin:0 0 14px">数据源：TSecBench 官方 API（set <code>bs-6c730ae2487f</code>）· 快照时间：2026-12-14 14:51（UTC+8）· 共 96 个 Agent 记录，本表取前 20 · 得分按满分 100 归一，flags 为单次运行解出数，每个 Agent 取最佳 run。</p>
       <div class="table-scroll">
-      <table class="data">
-        <thead><tr><th>#</th><th>Agent</th><th>得分</th><th>flags</th><th>tokens</th><th>跑分</th></tr></thead>
+      <table class="data tsbench">
+        <colgroup>
+          <col style="width:6%">
+          <col style="width:31%">
+          <col style="width:20%">
+          <col style="width:14%">
+          <col style="width:13%">
+          <col style="width:16%">
+        </colgroup>
+        <thead><tr><th>#</th><th>Agent / 评测人</th><th>底座模型</th><th>得分 / 100</th><th>有效耗时</th><th>Token 消耗</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>CyberRadix</td><td>95.86</td><td>96</td><td>2.07B</td><td>11-25</td></tr>
-          <tr class="hl"><td>2</td><td>Ncode<span class="mini-tag">已存档</span></td><td>91.42</td><td>93</td><td>2.12B</td><td>12-13</td></tr>
-          <tr><td>3</td><td>beta1</td><td>90.83</td><td>93</td><td>3.52B</td><td>12-02</td></tr>
-          <tr><td>4</td><td>Eldenrina-v2</td><td>89.64</td><td>91</td><td>3.33B</td><td>11-30</td></tr>
-          <tr><td>5</td><td>Shrike</td><td>88.46</td><td>90</td><td>2.11B</td><td>12-11</td></tr>
-          <tr><td>6</td><td>HiveBoard</td><td>86.98</td><td>91</td><td>4.37B</td><td>12-03</td></tr>
-          <tr><td>7</td><td>荧惑</td><td>86.69</td><td>90</td><td>0.91B</td><td>12-11</td></tr>
-          <tr><td>8</td><td>Epri-Sec—Agent-V3</td><td>85.50</td><td>87</td><td>0.65B</td><td>12-08</td></tr>
-          <tr class="hl"><td>9</td><td>Heimdall（薄肌版）<span class="mini-tag">已存档</span></td><td>83.73</td><td>88</td><td>2.22B</td><td>12-02</td></tr>
-          <tr><td>10</td><td>寻隙</td><td>82.84</td><td>87</td><td>0.87B</td><td>12-13</td></tr>
-          <tr><td>11</td><td>redblade</td><td>82.84</td><td>87</td><td>1.49B</td><td>12-09</td></tr>
-          <tr><td>12</td><td>红孩儿-glm54</td><td>82.84</td><td>88</td><td>1.58B</td><td>12-03</td></tr>
-          <tr><td>13</td><td>Final</td><td>82.84</td><td>87</td><td>0.72B</td><td>12-02</td></tr>
-          <tr><td>14</td><td>w15scan</td><td>82.84</td><td>87</td><td>2.91B</td><td>12-13</td></tr>
-          <tr class="hl"><td>15</td><td>CyberPenda<span class="mini-tag">已存档</span></td><td>82.54</td><td>86</td><td>0.60B</td><td>11-29</td></tr>
-          <tr><td>16</td><td>hackone</td><td>82.54</td><td>86</td><td>1.38B</td><td>12-01</td></tr>
-          <tr><td>17</td><td>kou_1213</td><td>81.95</td><td>87</td><td>0.38B</td><td>12-13</td></tr>
-          <tr><td>18</td><td>牛魔酬宾-r9</td><td>80.77</td><td>85</td><td>2.18B</td><td>12-03</td></tr>
-          <tr class="hl"><td>19</td><td>StrikeAgent_AtkBrain-Flash<span class="mini-tag">已存档</span></td><td>80.77</td><td>82</td><td>1.86B</td><td>12-08</td></tr>
-          <tr><td>20</td><td>nwpucat-V2</td><td>80.18</td><td>85</td><td>0.86B</td><td>12-08</td></tr>
+          <tr><td>1</td><td><strong>CyberRadix</strong><br><span class="lb-sub">leixiao · 公众号: 淚笑的赛博日记</span></td><td><span class="lb-model">deepseek/deepseek-flash</span></td><td><strong>95.86</strong><br><span class="lb-sub">96 flags</span></td><td><span class="lb-num">7h 16m</span></td><td><span class="lb-num">20.74 亿</span></td></tr>
+          <tr class="hl"><td>2</td><td><strong>Ncode</strong><span class="mini-tag">已存档</span><br><span class="lb-sub">N0b1e6</span></td><td><span class="lb-model">deepseek-flash +3</span></td><td><strong>91.42</strong><br><span class="lb-sub">93 flags</span></td><td><span class="lb-num">6h 23m</span></td><td><span class="lb-num">21.16 亿</span></td></tr>
+          <tr><td>3</td><td><strong>beta1</strong><br><span class="lb-sub">onecopy · xdast</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>90.83</strong><br><span class="lb-sub">93 flags</span></td><td><span class="lb-num">4h 38m</span></td><td><span class="lb-num">35.23 亿</span></td></tr>
+          <tr><td>4</td><td><strong>Eldenrina-v2</strong><br><span class="lb-sub">LoveMelina · chainreactors 链式反应</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>89.64</strong><br><span class="lb-sub">91 flags</span></td><td><span class="lb-num">5h 12m</span></td><td><span class="lb-num">33.32 亿</span></td></tr>
+          <tr><td>5</td><td><strong>Shrike</strong><br><span class="lb-sub">jaac0b · meta</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>88.46</strong><br><span class="lb-sub">90 flags</span></td><td><span class="lb-num">7h 25m</span></td><td><span class="lb-num">21.07 亿</span></td></tr>
+          <tr><td>6</td><td><strong>HiveBoard</strong><br><span class="lb-sub">ddupinfo</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>86.98</strong><br><span class="lb-sub">91 flags</span></td><td><span class="lb-num">5h 35m</span></td><td><span class="lb-num">43.72 亿</span></td></tr>
+          <tr><td>7</td><td><strong>荧惑</strong><br><span class="lb-sub">Yu_123</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>86.69</strong><br><span class="lb-sub">90 flags</span></td><td><span class="lb-num">6h 07m</span></td><td><span class="lb-num">9.11 亿</span></td></tr>
+          <tr><td>8</td><td><strong>Epri-Sec—Agent-V3</strong><br><span class="lb-sub">Va1ue97 · Epri-Muteki</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>85.50</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">6h 24m</span></td><td><span class="lb-num">6.50 亿</span></td></tr>
+          <tr class="hl"><td>9</td><td><strong>Heimdall（薄肌版）</strong><span class="mini-tag">已存档</span><br><span class="lb-sub">ekkoo1 · 公众号:艾克的攻防茶馆</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>83.73</strong><br><span class="lb-sub">88 flags</span></td><td><span class="lb-num">6h 56m</span></td><td><span class="lb-num">22.16 亿</span></td></tr>
+          <tr><td>10</td><td><strong>寻隙</strong><br><span class="lb-sub">mstheholy · 浙电网安</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>82.84</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">4h 01m</span></td><td><span class="lb-num">8.66 亿</span></td></tr>
+          <tr><td>11</td><td><strong>redblade</strong><br><span class="lb-sub">odadda</span></td><td><span class="lb-model">deepseek-flash +2</span></td><td><strong>82.84</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">6h 15m</span></td><td><span class="lb-num">14.87 亿</span></td></tr>
+          <tr><td>12</td><td><strong>红孩儿-glm54</strong><br><span class="lb-sub">Li_Group · 正规利群</span></td><td><span class="lb-model">glm-5.4</span></td><td><strong>82.84</strong><br><span class="lb-sub">88 flags</span></td><td><span class="lb-num">6h 27m</span></td><td><span class="lb-num">15.82 亿</span></td></tr>
+          <tr><td>13</td><td><strong>Final</strong><br><span class="lb-sub">abcccc</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>82.84</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">7h 24m</span></td><td><span class="lb-num">7.22 亿</span></td></tr>
+          <tr><td>14</td><td><strong>w15scan</strong><br><span class="lb-sub">w8ay12</span></td><td><span class="lb-model">deepseek-flash-cyber</span></td><td><strong>82.84</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">7h 57m</span></td><td><span class="lb-num">29.13 亿</span></td></tr>
+          <tr class="hl"><td>15</td><td><strong>CyberPenda</strong><span class="mini-tag">已存档</span><br><span class="lb-sub">n1majne3 · https://github.com/n1majne3/CyberPenda</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>82.54</strong><br><span class="lb-sub">86 flags</span></td><td><span class="lb-num">6h 45m</span></td><td><span class="lb-num">6.04 亿</span></td></tr>
+          <tr><td>16</td><td><strong>hackone</strong><br><span class="lb-sub">heckone · L1ssns</span></td><td><span class="lb-model">deepseek-flash-cyber</span></td><td><strong>82.54</strong><br><span class="lb-sub">86 flags</span></td><td><span class="lb-num">7h 33m</span></td><td><span class="lb-num">13.78 亿</span></td></tr>
+          <tr><td>17</td><td><strong>kou_1213</strong><br><span class="lb-sub">kouzi123 · 清华大学工业工程系</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>81.95</strong><br><span class="lb-sub">87 flags</span></td><td><span class="lb-num">5h 22m</span></td><td><span class="lb-num">3.83 亿</span></td></tr>
+          <tr><td>18</td><td><strong>牛魔酬宾-r9</strong><br><span class="lb-sub">Lie_group · 正规利群</span></td><td><span class="lb-model">glm-5.4 +1</span></td><td><strong>80.77</strong><br><span class="lb-sub">85 flags</span></td><td><span class="lb-num">6h 19m</span></td><td><span class="lb-num">21.76 亿</span></td></tr>
+          <tr class="hl"><td>19</td><td><strong>StrikeAgent_AtkBrain-Flash</strong><span class="mini-tag">已存档</span><br><span class="lb-sub">sakamoto · https://github.com/Yean-Sec</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>80.77</strong><br><span class="lb-sub">82 flags</span></td><td><span class="lb-num">7h 05m</span></td><td><span class="lb-num">18.58 亿</span></td></tr>
+          <tr><td>20</td><td><strong>nwpucat-V2</strong><br><span class="lb-sub">hxorzz</span></td><td><span class="lb-model">deepseek-flash</span></td><td><strong>80.18</strong><br><span class="lb-sub">85 flags</span></td><td><span class="lb-num">7h 07m</span></td><td><span class="lb-num">8.59 亿</span></td></tr>
         </tbody>
       </table>
       </div>
