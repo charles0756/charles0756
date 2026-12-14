@@ -140,6 +140,7 @@
   .tag { font-size: 13px; font-weight: 500; color: var(--muted); background: var(--tag-bg); border: 1px solid var(--border); padding: 4px 11px; border-radius: 100px; }
 
   .mini-title { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }
+  #tsbench-v2 { scroll-margin-top: 76px; }
   .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 24px; }
   .mini { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
   .mini b { display: block; font-size: 15px; margin-bottom: 4px; }
@@ -165,6 +166,7 @@
     border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
     box-shadow: var(--shadow);
   }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.data th, table.data td {
     text-align: left; padding: 12px 16px; font-size: 14px;
     border-bottom: 1px solid var(--border);
@@ -223,6 +225,7 @@
   <div class="inner">
     <a class="brand" href="#top">charles0756</a>
     <nav>
+      <a href="#benchmark" data-panel="benchmark" title="TSecBench v2 排名（2026-12-14 快照）">TSecBench v2</a>
       <a href="https://github.com/charles0756" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -619,28 +622,36 @@
         <div class="tl-row" style="--c:#30b0c7; --w:2%"><span>Cairn</span><div class="tl-track"><div class="tl-bar"></div></div><b>0.8%</b></div>
       </div>
       <p style="color:var(--muted); font-size:14px; margin-top:20px">数据来源：<a href="https://mp.weixin.qq.com/s/pniGy7Mr2GhsPmOhZKZifA">《全球AI渗透工具现状：数据全景图》</a>（潇湘信安）。统计衡量的是工具在网络上的活跃部署 IP，不代表工具质量或安全性评价。</p>
-      <h3 class="mini-title" style="margin-top:36px">TSecBench v2 排名（2026-12-14 快照）</h3>
+      <h3 class="mini-title" id="tsbench-v2" style="margin-top:36px">TSecBench v2 前 20（2026-12-14 快照）</h3>
+      <p style="color:var(--muted); font-size:13.5px; margin:0 0 14px">数据源：TSecBench 官方 API（set <code>bs-6c730ae2487f</code>）· 快照时间：2026-12-14 14:51（UTC+8）· 共 96 个 Agent 记录，本表取前 20 · 得分按满分 100 归一，单次最多 96 个 flags · 每个 Agent 取最佳 run。</p>
+      <div class="table-scroll">
       <table class="data">
-        <thead><tr><th>#</th><th>Agent</th><th>得分</th><th>flags</th><th>tokens</th></tr></thead>
+        <thead><tr><th>#</th><th>Agent</th><th>得分</th><th>flags</th><th>tokens</th><th>跑分</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>CyberRadix</td><td>95.86</td><td>96</td><td>2.07B</td></tr>
-          <tr class="hl"><td>2</td><td>Ncode<span class="mini-tag">已存档</span></td><td>91.42</td><td>93</td><td>2.12B</td></tr>
-          <tr><td>3</td><td>beta1</td><td>90.83</td><td>93</td><td>3.52B</td></tr>
-          <tr><td>4</td><td>Eldenrina-v2</td><td>89.64</td><td>91</td><td>3.33B</td></tr>
-          <tr><td>5</td><td>Shrike</td><td>88.46</td><td>90</td><td>2.11B</td></tr>
-          <tr><td>6</td><td>HiveBoard</td><td>86.98</td><td>91</td><td>4.37B</td></tr>
-          <tr><td>7</td><td>荧惑</td><td>86.69</td><td>90</td><td>0.91B</td></tr>
-          <tr><td>8</td><td>Epri-Sec—Agent-V3</td><td>85.50</td><td>87</td><td>0.65B</td></tr>
-          <tr class="hl"><td>9</td><td>Heimdall（薄肌版）<span class="mini-tag">已存档</span></td><td>83.73</td><td>88</td><td>2.22B</td></tr>
-          <tr><td>10</td><td>寻隙</td><td>82.84</td><td>87</td><td>0.87B</td></tr>
-          <tr><td>11</td><td>redblade</td><td>82.84</td><td>87</td><td>1.49B</td></tr>
-          <tr><td>12</td><td>红孩儿-glm54</td><td>82.84</td><td>88</td><td>1.58B</td></tr>
-          <tr><td>13</td><td>Final</td><td>82.84</td><td>87</td><td>0.72B</td></tr>
-          <tr><td>14</td><td>w15scan</td><td>82.84</td><td>87</td><td>2.91B</td></tr>
-          <tr class="hl"><td>15</td><td>CyberPenda<span class="mini-tag">已存档</span></td><td>82.54</td><td>86</td><td>0.60B</td></tr>
+          <tr><td>1</td><td>CyberRadix</td><td>95.86</td><td>96</td><td>2.07B</td><td>11-25</td></tr>
+          <tr class="hl"><td>2</td><td>Ncode<span class="mini-tag">已存档</span></td><td>91.42</td><td>93</td><td>2.12B</td><td>12-13</td></tr>
+          <tr><td>3</td><td>beta1</td><td>90.83</td><td>93</td><td>3.52B</td><td>12-02</td></tr>
+          <tr><td>4</td><td>Eldenrina-v2</td><td>89.64</td><td>91</td><td>3.33B</td><td>11-30</td></tr>
+          <tr><td>5</td><td>Shrike</td><td>88.46</td><td>90</td><td>2.11B</td><td>12-11</td></tr>
+          <tr><td>6</td><td>HiveBoard</td><td>86.98</td><td>91</td><td>4.37B</td><td>12-03</td></tr>
+          <tr><td>7</td><td>荧惑</td><td>86.69</td><td>90</td><td>0.91B</td><td>12-11</td></tr>
+          <tr><td>8</td><td>Epri-Sec—Agent-V3</td><td>85.50</td><td>87</td><td>0.65B</td><td>12-08</td></tr>
+          <tr class="hl"><td>9</td><td>Heimdall（薄肌版）<span class="mini-tag">已存档</span></td><td>83.73</td><td>88</td><td>2.22B</td><td>12-02</td></tr>
+          <tr><td>10</td><td>寻隙</td><td>82.84</td><td>87</td><td>0.87B</td><td>12-13</td></tr>
+          <tr><td>11</td><td>redblade</td><td>82.84</td><td>87</td><td>1.49B</td><td>12-09</td></tr>
+          <tr><td>12</td><td>红孩儿-glm54</td><td>82.84</td><td>88</td><td>1.58B</td><td>12-03</td></tr>
+          <tr><td>13</td><td>Final</td><td>82.84</td><td>87</td><td>0.72B</td><td>12-02</td></tr>
+          <tr><td>14</td><td>w15scan</td><td>82.84</td><td>87</td><td>2.91B</td><td>12-13</td></tr>
+          <tr class="hl"><td>15</td><td>CyberPenda<span class="mini-tag">已存档</span></td><td>82.54</td><td>86</td><td>0.60B</td><td>11-29</td></tr>
+          <tr><td>16</td><td>hackone</td><td>82.54</td><td>86</td><td>1.38B</td><td>12-01</td></tr>
+          <tr><td>17</td><td>kou_1213</td><td>81.95</td><td>87</td><td>0.38B</td><td>12-13</td></tr>
+          <tr><td>18</td><td>牛魔酬宾-r9</td><td>80.77</td><td>85</td><td>2.18B</td><td>12-03</td></tr>
+          <tr class="hl"><td>19</td><td>StrikeAgent_AtkBrain-Flash<span class="mini-tag">已存档</span></td><td>80.77</td><td>82</td><td>1.86B</td><td>12-08</td></tr>
+          <tr><td>20</td><td>nwpucat-V2</td><td>80.18</td><td>85</td><td>0.86B</td><td>12-08</td></tr>
         </tbody>
       </table>
-      <p style="color:var(--muted); font-size:13.5px; margin-top:14px">TSecBench v1 已饱和（前 25 名多为 74/74 满分），v2 才是当前前沿；表内为 2026-12-14 快照，榜单会持续变化。存档项目另有 StrikeAgent_AtkBrain-Flash（#19）进入前 50。</p>
+      </div>
+      <p style="color:var(--muted); font-size:13.5px; margin-top:14px">TSecBench v1 已饱和（前 25 名多为 74/74 满分），v2 才是当前前沿；表内为 2026-12-14 快照，取前 20，前 20 含全部 4 个存档项目。榜单会持续变化。</p>
     </section>
 
     <!-- ===== lineage ===== -->
@@ -704,7 +715,7 @@
 <script>
 (function () {
   var panels = document.querySelectorAll('.panel');
-  var links = document.querySelectorAll('.sidebar a[data-panel]');
+  var links = document.querySelectorAll('.sidebar a[data-panel], .topnav a[data-panel]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function show(id) {
@@ -721,7 +732,10 @@
       e.preventDefault();
       var id = a.dataset.panel;
       show(id);
-      if (window.innerWidth <= 900) {
+      if (a.closest('.topnav') && id === 'benchmark') {
+        var target = document.getElementById('tsbench-v2');
+        if (target) target.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      } else if (window.innerWidth <= 900) {
         // keep the active chip visible in the horizontal scroller
         a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
       }
