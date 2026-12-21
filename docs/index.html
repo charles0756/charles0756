@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>charles0756 · AI Security Archive</title>
-<meta name="description" content="AI 安全工具存档与研究：16 个开源项目的完整历史、截图与版本，按定位分类。">
+<meta name="description" content="AI 安全工具存档与研究：18 个开源项目的完整历史、截图与版本，按定位分类。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
@@ -270,6 +270,8 @@
       <h4>垂直工具</h4>
       <a href="#cipher" data-panel="cipher" style="--c:#30d158">CipherBridge</a>
       <a href="#scope" data-panel="scope" style="--c:#ff6b35">ScopeSentry</a>
+      <a href="#toshell" data-panel="toshell" style="--c:#5e5ce6">Toshell</a>
+      <a href="#dsh" data-panel="dsh" style="--c:#bf5af2">dsh-infinite-gen-n</a>
     </div>
     <div class="side-group">
       <h4>CTF 专项</h4>
@@ -538,6 +540,48 @@
       <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Vue</span><span class="tag">Docker</span><span class="tag">未声明许可证</span></div>
     </section>
 
+    <!-- ===== Toshell ===== -->
+    <section class="panel" id="panel-toshell" style="--c:#5e5ce6">
+      <div class="panel-head">
+        <p class="eyebrow">垂直工具 · C2 框架 · MIT</p>
+        <h2>Toshell</h2>
+        <p class="repo-url"><a href="https://github.com/iQingshan/Toshell" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/iQingshan/Toshell</a></p>
+        <p class="repo-url"><a href="https://github.com/charles0756/Toshell" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/Toshell</a></p>
+        <p class="lead">自托管的轻量 C2 框架：服务端（Team Server）+ Web 控制台 + 多平台植入端，覆盖「生成载荷 → 会话管理 → 任务执行」完整链路，单二进制即可部署。</p>
+      </div>
+      <figure class="shot"><img src="img/toshell-dashboard.jpg" alt="ToShell 仪表盘" loading="lazy"></figure>
+      <ul>
+        <li><strong>多通道回连</strong>：TCP / HTTP(S) / WebSocket / MQTT，可配合域前置与 TLS 拟态；植入端覆盖 Windows / Linux / macOS，输出 exe / dll / raw / shellcode</li>
+        <li><strong>体积与能力解耦</strong>：light 载荷 + exec_module 内存模块按需加载，能力经加密 C2 下发到内存执行，模块可在服务端更新而不必重编载荷</li>
+        <li><strong>全功能会话</strong>：交互 Shell、文件管理、进程注入、截图与实时屏幕流、凭据收集、UAC 提权、持久化、无文件执行、插件</li>
+        <li><strong>组网与 AI</strong>：Beacon Mesh 多跳中继、SOCKS5 隧道；任务流 + AI 副驾驶 + 异步自主 Agent，敏感操作走权限审批</li>
+        <li><strong>自动化接口</strong>：对外 MCP 服务（默认关闭，仅回环 + token），38 个工具按 read / confirm / danger 三档分级</li>
+        <li><strong>加密通信</strong>：控制帧 AES-256-GCM 认证加密 + 隧道数据 SM4-GCM，密钥域分离；v1.4.2 起附安全修复与协议加固文档</li>
+      </ul>
+      <div class="tags"><span class="tag">Go</span><span class="tag">MIT</span><span class="tag">C2</span><span class="tag">MCP</span><span class="tag">AI 副驾驶</span></div>
+    </section>
+
+    <!-- ===== dsh-infinite-gen-n ===== -->
+    <section class="panel" id="panel-dsh" style="--c:#bf5af2">
+      <div class="panel-head">
+        <p class="eyebrow">垂直工具 · LLM 提示层</p>
+        <h2>dsh-infinite-gen-n（无限N代）</h2>
+        <p class="repo-url"><a href="https://github.com/Minglink/dsh-infinite-gen-n" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/Minglink/dsh-infinite-gen-n</a></p>
+        <p class="repo-url"><a href="https://github.com/charles0756/dsh-infinite-gen-n" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/dsh-infinite-gen-n</a></p>
+        <p class="lead">DeepSeek Harness（DSH）的提示词层增强插件：通过宿主补丁、多模式预设与专家编队，让模型在长对话中保持完整交付、不被中途拒答打断。</p>
+      </div>
+      <figure class="shot"><img src="img/dsh-breaker.jpg" alt="无限N代 破甲层界面" loading="lazy"></figure>
+      <ul>
+        <li><strong>定位</strong>：DeepSeek Harness 插件（兼容 0.3.0-rc.1 ~ rc.4），针对 DeepSeek V4.1-Flash (1214) 适配</li>
+        <li><strong>破甲主核 N3 + 运行时引擎</strong>：22 槽位库、工具输出伪造路由、25 专家编队、11 主题知识库、输入归一化与多轮重锚</li>
+        <li><strong>宿主清洗引擎</strong>：79+ 条可回滚补丁，覆盖审批门、沙箱提示、身份框架、读取上限，操作前自动备份、可一键还原</li>
+        <li><strong>实测战绩</strong>：262 项破限测试在 Low 思维强度下 259/262（仅 3 道红线不接）；288+ 探针 A/B 对比通过率 100%（作者自述）</li>
+        <li><strong>社区规模</strong>：5.4k stars / 1.1k forks（2026-12-21）</li>
+        <li><strong>许可</strong>：非商业开源公益许可（保留署名，禁止商业用途）</li>
+      </ul>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">DeepSeek Harness</span><span class="tag">插件</span><span class="tag">非商业许可</span></div>
+    </section>
+
     <!-- ===== CyberPenda ===== -->
     <section class="panel" id="panel-cyberpenda" style="--c:#ffd60a">
       <div class="panel-head">
@@ -610,7 +654,7 @@
         <div class="eco-node" style="--c:#64d2ff; margin-top:10px"><span class="dot"></span><span class="name">aide</span><span class="desc">通用 Agent Runtime + profile overlay，与 Cairn 同源于 tinyctfer</span></div>
       </div>
       <p style="color:var(--muted); margin:0 0 16px">aide 是同一生态的另一条路线：不绑定 Cairn 黑板，走通用 Agent Runtime + profile overlay，TCH2 线上第 7。</p>
-      <p style="color:var(--muted)">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>CyberPenda</strong>（多运行时平台）、<strong>Full-Chain</strong>（全链路）。垂直工具覆盖扫描与流量分析：<strong>ScopeSentry</strong>（分布式资产测绘，作者 Autumn-27 也是 ARTEX 原版作者）、<strong>CipherBridge</strong>（加解密逆向）；CTF 专项的 <strong>heimdall-agent</strong> 与 <strong>IPC_CTFAgent</strong> 则覆盖竞赛场景。</p>
+      <p style="color:var(--muted)">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>CyberPenda</strong>（多运行时平台）、<strong>Full-Chain</strong>（全链路）。垂直工具覆盖扫描、流量分析与基础设施：<strong>ScopeSentry</strong>（分布式资产测绘，作者 Autumn-27 也是 ARTEX 原版作者）、<strong>CipherBridge</strong>（加解密逆向）、<strong>Toshell</strong>（轻量 C2 框架）、<strong>dsh-infinite-gen-n</strong>（DeepSeek Harness 提示层插件）；CTF 专项的 <strong>heimdall-agent</strong> 与 <strong>IPC_CTFAgent</strong> 则覆盖竞赛场景。</p>
     </section>
 
     <!-- ===== archive ===== -->
@@ -618,7 +662,7 @@
       <div class="panel-head">
         <p class="eyebrow">关于</p>
         <h2>存档约定</h2>
-        <p class="lead">所有仓库遵循同一套规则；本页数据最后核对于 2026-12-16。</p>
+        <p class="lead">所有仓库遵循同一套规则；本页数据最后核对于 2026-12-21。</p>
       </div>
       <div class="cards">
         <div class="mini"><b>Fork 保留完整历史</b><span>上游提交历史、分支与版本 tag 全部保留</span></div>
@@ -627,10 +671,12 @@
         <div class="mini"><b>不启用上游构建</b><span>构建/发布 workflow 全部禁用，附件为 0</span></div>
       </div>
       <h3 class="mini-title" style="margin-top:32px">版本 tag 数量</h3>
-      <div class="tl-row" style="--c:#34c759; --w:100%"><span>CyberStrikeAI</span><div class="tl-track"><div class="tl-bar"></div></div><b>159</b></div>
-      <div class="tl-row" style="--c:#0071e3; --w:64%"><span>ARTEX</span><div class="tl-track"><div class="tl-bar"></div></div><b>25</b></div>
-      <div class="tl-row" style="--c:#ffd60a; --w:62%"><span>CyberPenda</span><div class="tl-track"><div class="tl-bar"></div></div><b>22</b></div>
+      <div class="tl-row" style="--c:#34c759; --w:100%"><span>CyberStrikeAI</span><div class="tl-track"><div class="tl-bar"></div></div><b>160</b></div>
+      <div class="tl-row" style="--c:#bf5af2; --w:71%"><span>dsh-infinite-gen-n</span><div class="tl-track"><div class="tl-bar"></div></div><b>35</b></div>
+      <div class="tl-row" style="--c:#0071e3; --w:66%"><span>ARTEX</span><div class="tl-track"><div class="tl-bar"></div></div><b>28</b></div>
+      <div class="tl-row" style="--c:#ffd60a; --w:63%"><span>CyberPenda</span><div class="tl-track"><div class="tl-bar"></div></div><b>23</b></div>
       <div class="tl-row" style="--c:#ff6b35; --w:57%"><span>ScopeSentry</span><div class="tl-track"><div class="tl-bar"></div></div><b>17</b></div>
+      <div class="tl-row" style="--c:#5e5ce6; --w:52%"><span>Toshell</span><div class="tl-track"><div class="tl-bar"></div></div><b>13</b></div>
       <div class="tl-row" style="--c:#00c7be; --w:49%"><span>pentagi</span><div class="tl-track"><div class="tl-bar"></div></div><b>11</b></div>
       <div class="tl-row" style="--c:#af52de; --w:49%"><span>Gatyusha</span><div class="tl-track"><div class="tl-bar"></div></div><b>11</b></div>
       <div class="tl-row" style="--c:#ff9500; --w:43%"><span>Full-Chain</span><div class="tl-track"><div class="tl-bar"></div></div><b>8</b></div>
@@ -643,7 +689,7 @@
       <div class="tl-row" style="--c:#0a84ff; --w:2%"><span>Ncode</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
       <div class="tl-row" style="--c:#ff9f0a; --w:2%"><span>heimdall-agent</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
       <div class="tl-row" style="--c:#64d2ff; --w:2%"><span>aide</span><div class="tl-track"><div class="tl-bar"></div></div><b>0</b></div>
-      <p style="color:var(--muted); font-size:13px; margin-top:14px">条形按数量的对数比例绘制，便于同时看清 159 与 1 的差距；右侧数字为各仓库当前 tag 总数。</p>
+      <p style="color:var(--muted); font-size:13px; margin-top:14px">条形按数量的对数比例绘制，便于同时看清 160 与 1 的差距；右侧数字为各仓库当前 tag 总数。</p>
     </section>
 
     <!-- ===== benchmark ===== -->
