@@ -9,7 +9,9 @@ No third-party dependencies; uses only the Python standard library.
 import argparse
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -271,13 +273,50 @@ def update_html(source, entries, snapshot_dt):
     return source
 
 
+def run_git(args, cwd, env=None):
+    return subprocess.run(
+        ["git", "-C", str(cwd)] + args,
+        cwd=str(cwd),
+        env=env,
+        text=True,
+        capture_output=True,
+    )
+
+
+def git_fail(proc, action):
+    detail = (proc.stderr or proc.stdout or "").strip()
+    raise SystemExit(f"{action} failed: {detail}")
+
+
+def git_toplevel(index_path):
+    proc = run_git(["rev-parse", "--show-toplevel"], index_path.parent)
+    if proc.returncode != 0:
+        git_fail(proc, "git rev-parse --show-toplevel")
+    return Path(proc.stdout.strip())
+
+
+def push_env():
+    env = os.environ.copy()
+    if not env.get("GIT_SSH_COMMAND"):
+        key = Path.home() / ".ssh" / "id_ed25519_github_zcode"
+        if key.exists():
+            env["GIT_SSH_COMMAND"] = (
+                f"ssh -i {key.as_posix()} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+            )
+    return env
+
+
 def main():
     parser = argparse.ArgumentParser(description="Refresh the TSecBench v2 snapshot in docs/index.html")
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help="path to docs/index.html")
     parser.add_argument("--from-json", type=Path, help="read cached page JSON files from a directory instead of the API")
     parser.add_argument("--snapshot-time", help='snapshot time in Beijing time, e.g. "2026-12-24 10:12" (default: now)')
     parser.add_argument("--dry-run", action="store_true", help="print the resulting summary without writing the file")
+    parser.add_argument("--commit", action="store_true", help="git add/commit docs/index.html when the snapshot changed")
+    parser.add_argument("--push", action="store_true", help="push to origin HEAD:main after committing (implies --commit)")
     args = parser.parse_args()
+    if args.push:
+        args.commit = True
 
     entries = load_entries_from_json(args.from_json) if args.from_json else fetch_entries()
     if args.snapshot_time:
@@ -287,14 +326,46 @@ def main():
 
     source = args.index.read_text(encoding="utf-8")
     updated = update_html(source, entries, snapshot_dt)
+    changed = updated != source
     if args.dry_run:
-        print(f"dry run: {len(entries)} entries, snapshot {snapshot_dt:%Y-%m-%d %H:%M}")
-    else:
-        args.index.write_text(updated, encoding="utf-8")
-        print(
-            f"updated {args.index}: {len(entries)} entries, snapshot {snapshot_dt:%Y-%m-%d %H:%M}, "
-            f"archived: {archived_note(entries)}"
-        )
+        state = "changes" if changed else "no changes"
+        print(f"dry run: {len(entries)} entries, snapshot {snapshot_dt:%Y-%m-%d %H:%M} ({state})")
+        return
+    if not changed:
+        print(f"no changes: {args.index} already matches snapshot {snapshot_dt:%Y-%m-%d %H:%M}")
+        return
+
+    args.index.write_text(updated, encoding="utf-8")
+    print(
+        f"updated {args.index}: {len(entries)} entries, snapshot {snapshot_dt:%Y-%m-%d %H:%M}, "
+        f"archived: {archived_note(entries)}"
+    )
+
+    if not args.commit:
+        return
+
+    top = git_toplevel(args.index)
+    try:
+        rel = args.index.resolve().relative_to(top.resolve()).as_posix()
+    except ValueError:
+        raise SystemExit(f"--commit: {args.index} is not inside git repository {top}")
+    proc = run_git(["add", "--", rel], top)
+    if proc.returncode != 0:
+        git_fail(proc, "git add")
+    if run_git(["diff", "--cached", "--quiet", "--", rel], top).returncode == 0:
+        print("no staged changes to commit")
+        return
+    message = f"docs: refresh TSecBench v2 snapshot ({snapshot_dt:%Y-%m-%d %H:%M})"
+    proc = run_git(["commit", "-m", message, "--", rel], top)
+    if proc.returncode != 0:
+        git_fail(proc, "git commit")
+    head = run_git(["rev-parse", "--short", "HEAD"], top).stdout.strip()
+    print(f"committed {head}: {message}")
+    if args.push:
+        proc = run_git(["push", "origin", "HEAD:main"], top, env=push_env())
+        if proc.returncode != 0:
+            git_fail(proc, "git push")
+        print("pushed to origin/main")
 
 
 if __name__ == "__main__":
