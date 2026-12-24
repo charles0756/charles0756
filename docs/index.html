@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>charles0756 · AI Security Archive</title>
-<meta name="description" content="AI 安全工具存档与研究：18 个开源项目的完整历史、截图与版本，按定位分类。">
+<meta name="description" content="AI 安全工具存档与研究：19 个开源项目的完整历史、截图与版本，按定位分类。">
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
@@ -265,6 +265,7 @@
       <a href="#rabbit" data-panel="rabbit" style="--c:#5856d6">Rabbit（Cairn-Y）</a>
       <a href="#gatyusha" data-panel="gatyusha" style="--c:#af52de">Gatyusha</a>
       <a href="#aide" data-panel="aide" style="--c:#64d2ff">aide</a>
+      <a href="#muteki" data-panel="muteki" style="--c:#00b386">Muteki</a>
     </div>
     <div class="side-group">
       <h4>垂直工具</h4>
@@ -479,6 +480,27 @@
       <div class="tags"><span class="tag">Python</span><span class="tag">AGPL-3.0</span><span class="tag">Agent Runtime</span><span class="tag">APG</span><span class="tag">MTP</span></div>
     </section>
 
+    <!-- ===== Muteki ===== -->
+    <section class="panel" id="panel-muteki" style="--c:#00b386">
+      <div class="panel-head">
+        <p class="eyebrow">架构与引擎 · AGPL-3.0</p>
+        <h2>Muteki（無敵）</h2>
+        <p class="repo-url"><a href="https://github.com/FishCodeTech/muteki" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/FishCodeTech/muteki</a></p>
+        <p class="repo-url"><a href="https://github.com/charles0756/muteki" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/muteki</a></p>
+        <p class="repo-url"><a href="https://muteki.codes/" target="_blank" rel="noopener">官网 ↗</a><a href="https://muteki.codes/en/docs/" target="_blank" rel="noopener">文档 ↗</a></p>
+        <p class="lead">Project Muteki（無敵）：开源 AI 攻防 harness / coding agent 控制平面，统一调度多模型 CLI agent 完成自动化渗透测试。</p>
+      </div>
+      <div class="abstract"><span class="glyph">M</span><small>上游仓库未提供截图</small></div>
+      <ul>
+        <li><strong>多模型集群</strong>：统一调度 Claude、Codex、Cursor、Pi、OMP、Kimi、Grok、OpenCode、Droid 等 CLI 引擎，共享证据、统一预算与人工干预</li>
+        <li><strong>场景工作区</strong>：Chat / CTF / Penetration Testing / SRC Bounty / Competition</li>
+        <li><strong>战绩</strong>：NYU CTF Bench 200/200；TSecBench v1 第 13（Muteki-Tsecbench-Accept 94.29）；v2 有 Muteki-cvebench-v3-DeepSeek（86.39）</li>
+        <li><strong>榜单关联</strong>：Muteki-cvebench-v3-DeepSeek（TSecBench v2）的公开链接指向本仓库；#1 Epri-Sec—Agent-V3 的 org 为 Epri-Muteki，但其 Agent 本体未公开</li>
+        <li><strong>开源</strong>：Rust 后端 + Vite SPA，746★ / 110 forks、22 个 tag/Release，AGPL-3.0</li>
+      </ul>
+      <div class="tags"><span class="tag">Rust</span><span class="tag">AGPL-3.0</span><span class="tag">Agent Harness</span><span class="tag">CLI Orchestration</span><span class="tag">CTF / Pentest</span></div>
+    </section>
+
     <!-- ===== Full-Chain ===== -->
     <section class="panel" id="panel-fcs" style="--c:#ff9500">
       <div class="panel-head">
@@ -654,7 +676,7 @@
         <div class="eco-node" style="--c:#64d2ff; margin-top:10px"><span class="dot"></span><span class="name">aide</span><span class="desc">通用 Agent Runtime + profile overlay，与 Cairn 同源于 tinyctfer</span></div>
       </div>
       <p style="color:var(--muted); margin:0 0 16px">aide 是同一生态的另一条路线：不绑定 Cairn 黑板，走通用 Agent Runtime + profile overlay，TCH2 线上第 7。</p>
-      <p style="color:var(--muted)">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>CyberPenda</strong>（多运行时平台）、<strong>Full-Chain</strong>（全链路）。垂直工具覆盖扫描、流量分析与基础设施：<strong>ScopeSentry</strong>（分布式资产测绘，作者 Autumn-27 也是 ARTEX 原版作者）、<strong>CipherBridge</strong>（加解密逆向）、<strong>Toshell</strong>（轻量 C2 框架）、<strong>dsh-infinite-gen-n</strong>（DeepSeek Harness 提示层插件）；CTF 专项的 <strong>heimdall-agent</strong> 与 <strong>IPC_CTFAgent</strong> 则覆盖竞赛场景。</p>
+      <p style="color:var(--muted)">其余项目属于同一波「AI 自主渗透」浪潮的不同路线：<strong>CyberStrikeAI</strong>（工作台）、<strong>pentagi</strong>（AGI 全自主）、<strong>sapper-v2</strong>（多智能体军团）、<strong>Ncode</strong>（人机协同）、<strong>StrikeAgent</strong>（分形覆叠）、<strong>CyberPenda</strong>（多运行时平台）、<strong>Full-Chain</strong>（全链路）。架构与引擎还包括独立的开源 Agent harness <strong>Muteki（無敵）</strong>（多模型 CLI 调度，覆盖 CTF / 渗透 / SRC 工作区）。垂直工具覆盖扫描、流量分析与基础设施：<strong>ScopeSentry</strong>（分布式资产测绘，作者 Autumn-27 也是 ARTEX 原版作者）、<strong>CipherBridge</strong>（加解密逆向）、<strong>Toshell</strong>（轻量 C2 框架）、<strong>dsh-infinite-gen-n</strong>（DeepSeek Harness 提示层插件）；CTF 专项的 <strong>heimdall-agent</strong> 与 <strong>IPC_CTFAgent</strong> 则覆盖竞赛场景。</p>
     </section>
 
     <!-- ===== archive ===== -->
@@ -675,6 +697,7 @@
       <div class="tl-row" style="--c:#bf5af2; --w:74%"><span>dsh-infinite-gen-n</span><div class="tl-track"><div class="tl-bar"></div></div><b>43</b></div>
       <div class="tl-row" style="--c:#0071e3; --w:67%"><span>ARTEX</span><div class="tl-track"><div class="tl-bar"></div></div><b>29</b></div>
       <div class="tl-row" style="--c:#ffd60a; --w:63%"><span>CyberPenda</span><div class="tl-track"><div class="tl-bar"></div></div><b>23</b></div>
+      <div class="tl-row" style="--c:#00b386; --w:62%"><span>Muteki</span><div class="tl-track"><div class="tl-bar"></div></div><b>22</b></div>
       <div class="tl-row" style="--c:#ff6b35; --w:57%"><span>ScopeSentry</span><div class="tl-track"><div class="tl-bar"></div></div><b>17</b></div>
       <div class="tl-row" style="--c:#5e5ce6; --w:52%"><span>Toshell</span><div class="tl-track"><div class="tl-bar"></div></div><b>13</b></div>
       <div class="tl-row" style="--c:#00c7be; --w:49%"><span>pentagi</span><div class="tl-track"><div class="tl-bar"></div></div><b>11</b></div>
