@@ -487,18 +487,20 @@
         <h2>Muteki（無敵）</h2>
         <p class="repo-url"><a href="https://github.com/FishCodeTech/muteki" target="_blank" rel="noopener"><span class="repo-label">上游</span>github.com/FishCodeTech/muteki</a></p>
         <p class="repo-url"><a href="https://github.com/charles0756/muteki" target="_blank" rel="noopener"><span class="repo-label">Fork</span>github.com/charles0756/muteki</a></p>
-        <p class="repo-url"><a href="https://muteki.codes/" target="_blank" rel="noopener">官网 ↗</a><a href="https://muteki.codes/en/docs/" target="_blank" rel="noopener">文档 ↗</a></p>
-        <p class="lead">Project Muteki（無敵）：开源 AI 攻防 harness / coding agent 控制平面，统一调度多模型 CLI agent 完成自动化渗透测试。</p>
+        <p class="repo-url"><a href="https://muteki.codes/" target="_blank" rel="noopener">官网 ↗</a><a href="https://muteki.codes/en/docs/" target="_blank" rel="noopener">文档 ↗</a><a href="https://muteki.codes/docs/benchmarks/" target="_blank" rel="noopener">实战成绩 ↗</a><a href="https://atomgit.com/FishCodeTech/muteki" target="_blank" rel="noopener">AtomGit 镜像 ↗</a></p>
+        <p class="lead">Project Muteki（無敵）：开源 Coding Agent 控制平面（Remix Engineering），通过多模型异构 Agent 蜂群调度覆盖自动化渗透测试、CTF 与通用研发协作。</p>
       </div>
-      <div class="abstract"><span class="glyph">M</span><small>上游仓库未提供截图</small></div>
+      <figure class="shot"><img src="img/muteki-solving.jpg" alt="Muteki 解题控制台" loading="lazy"></figure>
       <ul>
-        <li><strong>多模型集群</strong>：统一调度 Claude、Codex、Cursor、Pi、OMP、Kimi、Grok、OpenCode、Droid 等 CLI 引擎，共享证据、统一预算与人工干预</li>
-        <li><strong>场景工作区</strong>：Chat / CTF / Penetration Testing / SRC Bounty / Competition</li>
+        <li><strong>多模型蜂群</strong>：宿主机注册 11 类引擎（Claude Code、Codex、Cursor、Pi、OMP、Kimi、Grok、OpenCode、Droid，以及 Devin、Antigravity/agy），官方容器镜像内置前 9 类；Planner / Titler 统筹，多 Worker 出战席位 + Reviewer / Verifier 复核，支持派发模板与本地 Pi 单会话</li>
+        <li><strong>运行与部署</strong>：单二进制 Rust 服务 + Vite SPA + macOS 原生壳，支持 Desktop、独立 Web 包、Docker Compose 与源码运行；本地 / 容器 / HTTPS 远程 Runner，5 类容器镜像（muteki-web、muteki-worker、重型扩展层、src-egress、src-browser）</li>
+        <li><strong>工作区</strong>：Chat / CTF / Penetration Testing / SRC Bounty / Competition；CTF 支持 CTFd / rCTF / GZCTF 同步、实时干预与 Writeup；渗透测试含生产保护模式、Cronus-9B 双头执行护栏、人工审批队列与证据链；SRC 提供托管出口网关、隔离浏览器、资产/流量分析与奖金台账</li>
         <li><strong>战绩</strong>：NYU CTF Bench 200/200；TSecBench v1 第 13（Muteki-Tsecbench-Accept 94.29）；TSecBench v2 第 1（Muteki-vs-Epri-Sec 100.00）</li>
+        <li><strong>赛事与靶场</strong>：RIFFHACK 2026 第 8（3 小时全自动无人工接管 AK 全部题目）；春秋云镜 blackmaze（三个月 0 解靶场）约 2 小时首杀、全徽章场景 AK；Hack The Box 全种类 Insane / Hard 难度 AK</li>
         <li><strong>榜单关联</strong>：Muteki 相关条目（Muteki-vs-Epri-Sec）的公开链接指向本仓库；当前 #1 即该条目（org Muteki）</li>
-        <li><strong>开源</strong>：Rust 后端 + Vite SPA，746★ / 110 forks、22 个 tag/Release，AGPL-3.0</li>
+        <li><strong>开源与生态</strong>：Rust 后端 + TypeScript/Vite 前端，759★ / 113 forks、22 个 tag/Release（v0.2.0 → v0.5.5，最新 2026-12-05）、5 位公开贡献者；日常开发在内部私有仓、按版本同步公开仓；同组织另有 Cronus-9B 执行护栏（cronus）、ctf-agent-benchmark、Zero Context Protocol（ZCP）、神人大乱斗 skills；AGPL-3.0</li>
       </ul>
-      <div class="tags"><span class="tag">Rust</span><span class="tag">AGPL-3.0</span><span class="tag">Agent Harness</span><span class="tag">CLI Orchestration</span><span class="tag">CTF / Pentest</span></div>
+      <div class="tags"><span class="tag">Rust</span><span class="tag">TypeScript</span><span class="tag">AGPL-3.0</span><span class="tag">Agent Harness</span><span class="tag">Multi-Agent</span><span class="tag">CTF / Pentest</span></div>
     </section>
 
     <!-- ===== Full-Chain ===== -->
